@@ -58,16 +58,20 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
 
   <h2 id="plan">Ek simple plan</h2>
   <div class="price">
-    <div class="amt">Rs 699<small style="font-size:16px;color:var(--mut)"> / month</small></div>
+    <div class="amt">Rs 699<small style="font-size:16px;color:var(--mut)"> / 30 din</small></div>
     <ul>
       <li>Unlimited listings (roz fair-use limit)</li>
       <li>AI ka key/setup nahi chahiye</li>
       <li>Templates + image upload</li>
-      <li>Kabhi bhi band karo</li>
+      <li>30 din ke baad renew karein (auto-debit nahi)</li><li>1 plan = 1 email = 1 system</li>
     </ul>
     <div id="acct">Account check ho raha hai...</div>
-    <button class="btn" id="login">Google se Login</button>
-    <button class="btn" id="pay" style="display:none">Rs 699/month - Abhi lo</button>
+    <div id="lf" style="display:none;margin:10px 0">
+      <input id="em" type="email" placeholder="Aapka email" autocomplete="email" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;margin-bottom:8px">
+      <div id="cbox" style="display:none"><input id="code" inputmode="numeric" maxlength="6" placeholder="Email par aaya 6 ankon ka code" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;margin-bottom:8px;letter-spacing:4px"></div>
+      <button class="btn" id="send">Code bhejo</button> <button class="btn" id="verify" style="display:none">Login</button>
+    </div>
+    <button class="btn" id="pay" style="display:none">Rs 699 - 30 din ka plan lo</button>
     <button class="btn sec" id="logout" style="display:none">Logout</button>
     <div id="msg"></div>
   </div>
@@ -75,8 +79,8 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
   <h2>Shuru kaise karein</h2>
   <div class="grid steps">
     <div class="card"><h3>Extension install</h3><p><a id="ext" href="#">Download / Chrome Web Store</a>. Extension page par "Developer mode" on karke zip folder load karo (agar store link nahi hai).</p></div>
-    <div class="card"><h3>Google login</h3><p>Seller Hub mein panel kholo, "Google se Login" dabao. Isi Gmail se plan lena.</p></div>
-    <div class="card"><h3>Plan lo</h3><p>Upar se Rs 699/month ka plan lo (UPI, card, netbanking). Panel apne aap active ho jata hai.</p></div>
+    <div class="card"><h3>Email se login</h3><p>Seller Hub mein panel kholo, Login dabao, email par aaya code daalo. Isi email se plan lena. Ek plan sirf ek system par chalta hai.</p></div>
+    <div class="card"><h3>Plan lo</h3><p>Upar se Rs 699 mein 30 din ka plan lo (UPI, card, netbanking). 30 din baad renew karna hoga.</p></div>
     <div class="card"><h3>Listing banao</h3><p>Product details aur apne numbers daalo, Auto Fill dabao, check karo aur submit karo.</p></div>
   </div>
 
@@ -86,41 +90,46 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
   </footer>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="/flipkarttool/config.js"></script>
 <script>
 const K = window.KWT, $ = (id) => document.getElementById(id);
 $('ext').href = K.EXTENSION_URL; $('wa').href = 'https://wa.me/' + K.SUPPORT_WHATSAPP;
 const msg = (t, ok) => { $('msg').textContent = t || ''; $('msg').className = ok ? 'ok' : 'err'; };
-const sb = supabase.createClient(K.SUPABASE_URL, K.SUPABASE_ANON_KEY);
-let session = null;
-
+const api = async (action, body) => { try { const r = await fetch(K.BACKEND, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, token: localStorage.getItem('fkt_tk') || '', ...(body || {}) }) }); return await r.json(); } catch (e) { return { ok: false, error: 'Server se connect nahi hua.' }; } };
+const show = (id, on) => { $(id).style.display = on ? '' : 'none'; };
 async function render() {
-  const { data } = await sb.auth.getSession();
-  session = data.session;
-  $('login').style.display = session ? 'none' : '';
-  $('logout').style.display = session ? '' : 'none';
-  if (!session) { $('acct').textContent = 'Login nahi hai.'; $('pay').style.display = 'none'; return; }
-  try {
-    const r = await fetch(K.BACKEND + '/me', { headers: { authorization: 'Bearer ' + session.access_token } });
-    const me = await r.json();
-    if (!me.ok) throw new Error(me.error || 'status error');
-    $('acct').textContent = me.email + (me.active ? ' - plan active' + (me.expires ? ' (' + new Date(me.expires).toLocaleDateString('en-IN') + ' tak)' : '') : ' - plan active nahi hai');
-    $('pay').style.display = me.active ? 'none' : '';
-  } catch (e) { $('acct').textContent = session.user.email; msg('Status nahi mila: ' + e.message); }
+  const tk = localStorage.getItem('fkt_tk');
+  if (!tk) { $('acct').textContent = 'Plan lene ke liye email se login karein.'; show('lf', 1); show('pay', 0); show('logout', 0); return; }
+  const me = await api('me');
+  if (!me.ok) { localStorage.removeItem('fkt_tk'); return render(); }
+  show('lf', 0); show('logout', 1);
+  const till = me.expires ? new Date(me.expires).toLocaleDateString('en-IN') : '';
+  $('acct').innerHTML = '<b>' + me.email.replace(/</g, '&lt;') + '</b><br>' + (me.paid ? '<span style="color:#1a8a4a">Plan active - ' + till + ' tak</span>' : (me.expires ? '<span style="color:#c62828">Plan ' + till + ' ko khatam ho gaya. Renew karein.</span>' : 'Plan active nahi hai.'));
+  $('pay').textContent = me.paid ? 'Aage ke 30 din bhi le lo - Rs 699' : (me.expires ? 'Renew karein - Rs 699 / 30 din' : 'Rs 699 - 30 din ka plan lo');
+  show('pay', 1);
 }
-$('login').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-$('logout').onclick = async () => { await sb.auth.signOut(); render(); };
-$('pay').onclick = async () => {
-  $('pay').disabled = true; msg('Payment page ban raha hai...', true);
-  try {
-    const r = await fetch(K.BACKEND + '/billing/subscribe', { method: 'POST', headers: { authorization: 'Bearer ' + session.access_token, 'content-type': 'application/json' } });
-    const j = await r.json();
-    if (!j.ok || !j.url) throw new Error(j.error || 'Payment link nahi bana');
-    location.href = j.url;
-  } catch (e) { msg(e.message); $('pay').disabled = false; }
+$('send').onclick = async () => {
+  const em = $('em').value.trim(); if (!em) return msg('Email daalein.');
+  $('send').disabled = true; msg('Code bhej rahe hain...', true);
+  const r = await api('otp_send', { email: em }); $('send').disabled = false;
+  if (!r.ok) return msg(r.error);
+  msg('Code ' + r.sent + ' par bheja gaya. Inbox/Spam dekhein.', true); show('cbox', 1); show('verify', 1); $('send').textContent = 'Code dobara bhejo'; $('code').focus();
 };
-sb.auth.onAuthStateChange(() => render());
+$('verify').onclick = async () => {
+  $('verify').disabled = true; const r = await api('otp_verify', { email: $('em').value.trim(), code: $('code').value.trim() }); $('verify').disabled = false;
+  if (!r.ok) return msg(r.error);
+  localStorage.setItem('fkt_tk', r.token); msg('Login ho gaya.', true); render();
+};
+$('logout').onclick = async () => { await api('logout'); localStorage.removeItem('fkt_tk'); msg(''); render(); };
+$('pay').onclick = async () => {
+  $('pay').disabled = true; msg('Payment khul raha hai...', true);
+  const o = await api('order'); $('pay').disabled = false;
+  if (!o.ok) return msg(o.error || 'Payment shuru nahi hua');
+  new Razorpay({ key: o.keyId, order_id: o.orderId, amount: o.amount, currency: 'INR', name: 'Kiwtech', description: 'Flipkart AI Tool - 30 din', prefill: { email: o.email }, theme: { color: '#6b4bff' },
+    handler: async (p) => { msg('Payment check ho raha hai...', true); const v = await api('paid', p); if (!v.ok) return msg(v.error); msg('Plan active! ' + new Date(v.expires).toLocaleDateString('en-IN') + ' tak. Ab extension mein isi email se login karein.', true); render(); },
+    modal: { ondismiss: () => msg('') } }).open();
+};
 render();
 </script>
 </body>
