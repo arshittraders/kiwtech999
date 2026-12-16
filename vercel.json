@@ -7,6 +7,13 @@
   },
   "routes": [
     {
+      "src": "/flipkarttool",
+      "status": 301,
+      "headers": {
+        "Location": "/flipkarttool/"
+      }
+    },
+    {
       "src": "/ddl/?",
       "status": 302,
       "headers": {
