@@ -22,6 +22,20 @@
       }
     },
     {
+      "src": "/download",
+      "headers": {
+        "Location": "/downloads/kiwtech-meesho-tool-v5.zip"
+      },
+      "status": 302
+    },
+    {
+      "src": "/update",
+      "headers": {
+        "Location": "/downloads/kiwtech-meesho-tool-v5.zip"
+      },
+      "status": 302
+    },
+    {
       "src": "/downloads/(.*\\.zip)",
       "headers": {
         "Content-Type": "application/zip",
