@@ -59,6 +59,8 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
 .plan li{padding:5px 0 5px 24px;position:relative;font-size:14px}.plan li:before{content:"\2713";position:absolute;left:0;color:#1a8a4a;font-weight:800}
 .plan .btn{width:100%}.note{max-width:760px;margin:6px auto;color:var(--mut);font-size:13px;text-align:center}
 </style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','954588167496633');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('button,a');if(!a)return;var t=(a.textContent||'').toLowerCase();if(/plan|subscribe|kharid|buy|₹|rs /.test(t))fbq('track','InitiateCheckout');});</script>
 </head>
 <body>
 <div class="wrap">
