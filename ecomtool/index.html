@@ -59,8 +59,39 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
 .plan li{padding:5px 0 5px 24px;position:relative;font-size:14px}.plan li:before{content:"\2713";position:absolute;left:0;color:#1a8a4a;font-weight:800}
 .plan .btn{width:100%}.note{max-width:760px;margin:6px auto;color:var(--mut);font-size:13px;text-align:center}
 </style>
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','954588167496633');fbq('track','PageView');
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('button,a');if(!a)return;var t=(a.textContent||'').toLowerCase();if(/plan|subscribe|kharid|buy|₹|rs /.test(t))fbq('track','InitiateCheckout');});</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','954588167496633');fbq('track','PageView');</script>
+<script>
+/* Funnel tracking (Kiwtech): har step anonymous event + Meta Pixel. Source: utm_source (meta / group) first-touch yaad rehta hai (Google login redirect ke baad bhi). */
+(function(){
+  var EP='https://ceoehwleopykotddcxxk.supabase.co/functions/v1/handi';
+  var q=new URLSearchParams(location.search), ls=window.localStorage, src, sid;
+  try{
+    src=q.get('utm_source')||q.get('src')||ls.getItem('ec_src');
+    if(!src){var r=document.referrer||'';src=/facebook|instagram|fb\.|l\.facebook/.test(r)?'meta':(/whatsapp/.test(r)?'whatsapp':(r&&r.indexOf(location.host)<0?'ref':'group/direct'));}
+    if(q.get('fbclid')&&!q.get('utm_source'))src='meta';
+    ls.setItem('ec_src',src); sid=ls.getItem('ec_sid')||Math.random().toString(36).slice(2,12); ls.setItem('ec_sid',sid);
+  }catch(e){src=src||'na';sid=sid||Math.random().toString(36).slice(2,12);}
+  var sent={};
+  function ev(name,once,px,pxd){ if(once){ if(sent[name])return; sent[name]=1; }
+    try{fetch(EP,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'ev',ev:name,sid:sid,src:'ecom|'+src}),keepalive:true});}catch(e){}
+    if(px&&window.fbq)fbq('track',px,pxd||{}); }
+  window.ecEv=ev;
+  ev('view',1);
+  var seen={};
+  window.addEventListener('scroll',function(){var h=document.documentElement,p=(h.scrollTop+innerHeight)/h.scrollHeight;if(p>.5)ev('scroll50',1);if(p>.9)ev('scroll90',1);},{passive:true});
+  document.addEventListener('DOMContentLoaded',function(){
+    var pl=document.getElementById('plan'); if(pl&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)ev('plans_seen',1,'ViewContent',{content_name:'plans'});});},{threshold:.1}).observe(pl);}
+    document.querySelectorAll('video').forEach(function(v,i){v.addEventListener('play',function(){ev(i?'video_fk':'video_ms',1);});});
+    var lo=document.getElementById('logout'),lg=document.getElementById('login');
+    if(lg)lg.addEventListener('click',function(){ev('login_click',1,'Lead');});
+    if(lo){var chk=function(){if(lo.style.display!=='none')ev('logged_in',1,'CompleteRegistration');};new MutationObserver(chk).observe(lo,{attributes:true,attributeFilter:['style']});chk();}
+    document.querySelectorAll('.buy').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.plan||'';var price={meesho:399,flipkart:499,combo:799}[p]||0;
+      if(lo&&lo.style.display!=='none') ev('pay_'+p,1,'InitiateCheckout',{value:price,currency:'INR',content_name:p}); else ev('buy_nologin_'+p,1);},true);});
+    ['wa','wafab'].forEach(function(id){var a=document.getElementById(id);if(a)a.addEventListener('click',function(){ev('whatsapp',1,'Contact');});});
+    var ex=document.getElementById('ext');if(ex)ex.addEventListener('click',function(){ev('ext_dl',1);});
+  });
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
