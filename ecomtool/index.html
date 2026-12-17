@@ -33,7 +33,15 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0
 .btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;padding:12px 22px;border-radius:12px;color:#fff;background:var(--g);text-decoration:none;box-shadow:0 8px 24px rgba(120,70,255,.25)}
 .btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .btn:disabled{opacity:.6;cursor:wait}
-.hero{padding:40px 0 20px;text-align:center}
+.hero{padding:22px 0 20px;text-align:center}
+.qp{display:flex;gap:8px;justify-content:center;margin:6px auto 14px;max-width:460px}
+.qpb{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:10px 4px;flex:1;min-width:0;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 14px rgba(80,60,200,.08)}
+.qpb b{font-size:14px}.qpb i{font-style:normal;font-weight:800;font-size:22px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}.qpb i small{display:block;font-size:11px;color:var(--mut);-webkit-text-fill-color:var(--mut)}
+.qpb.best{border-color:#b13dff}.qpb:disabled{opacity:.55}
+.btn.big{font-size:18px;padding:15px 26px}
+.hclip{display:block;margin:18px auto 0;height:300px;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(80,60,200,.15)}
+@media (min-width:800px){.hclip{height:380px}}
+
 .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:10px 0;font-weight:800}
 .hero h1 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mut);max-width:640px;margin:0 auto 22px;font-size:18px}
@@ -101,9 +109,16 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
   </nav>
 
   <section class="hero">
-    <h1>Meesho + Flipkart listing <span>AI se, bina haath lagaye</span></h1>
-    <p>Seller panel ka form AI se SEO title-description ke saath bharo, perfect listing ko template bana lo, aur Meesho ka Shipping Optimizer bhi. Submit aap khud karte ho.</p>
-    <a class="btn" href="#plan">Meesho &#8377;399 &middot; Flipkart &#8377;499 &middot; Dono &#8377;799</a>
+    <h1>Meesho + Flipkart listing <span>AI se, ek button mein</span></h1>
+    <p style="margin-bottom:14px">Title, description, keywords AI bharta hai. Price, stock aur Submit aap khud karte ho.</p>
+    <div class="qp">
+      <button class="qpb buy" data-plan="meesho"><b>Meesho</b><i>&#8377;399<small>/mahina</small></i></button>
+      <button class="qpb buy" data-plan="flipkart"><b>Flipkart</b><i>&#8377;499<small>/mahina</small></i></button>
+      <button class="qpb buy best" data-plan="combo"><b>Dono</b><i>&#8377;799<small>/mahina</small></i></button>
+    </div>
+    <button class="btn big" id="herocta" type="button">Google se Login karke shuru karo</button>
+    <div class="gst" style="margin-top:6px;color:var(--mut);font-size:13px">GST included &middot; UPI AutoPay / card &middot; Submit hamesha aap dabate ho</div>
+    <video class="hclip" src="videos/hero-clip.mp4" poster="videos/hero-clip.jpg" autoplay muted loop playsinline preload="metadata"></video>
   </section>
 
   <h2>3 kaam, ek tool</h2>
@@ -178,6 +193,7 @@ async function render() {
     $('acct').textContent = ME.email + ' - ' + (ME.platforms.length ? 'active: ' + ME.platforms.join(' + ') : 'koi plan active nahi');
   } catch (e) { $('acct').textContent = session.user.email; msg('Status nahi mila: ' + e.message); }
   markButtons();
+  try { const want = localStorage.getItem('ec_plan'); if (want) { localStorage.removeItem('ec_plan'); const pb = document.querySelector('#plan ~ * .buy[data-plan="' + want + '"]') || document.querySelectorAll('.buy[data-plan="' + want + '"]')[1]; if (pb && !pb.disabled) { pb.scrollIntoView({ behavior: 'smooth', block: 'center' }); pb.style.outline = '3px solid #b13dff'; msg('Login ho gaya. Ab ye plan button dabao.', true); } } } catch (e) {}
 }
 function markButtons() {
   const have = (ME && ME.platforms) || [];
@@ -188,9 +204,10 @@ function markButtons() {
   });
 }
 $('login').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+$('herocta').onclick = () => { if (window.ecEv) ecEv('hero_cta', 1); if (session) { document.getElementById('plan').scrollIntoView({ behavior: 'smooth' }); } else { $('login').click(); } };
 $('logout').onclick = async () => { await sb.auth.signOut(); render(); };
 document.querySelectorAll('.buy').forEach((b) => b.onclick = async () => {
-  if (!session) { msg('Pehle Google se login karo.'); $('login').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (!session) { try { localStorage.setItem('ec_plan', b.dataset.plan); } catch (e) {} msg('Pehle Google se login ho raha hai...', true); $('login').click(); return; }
   b.disabled = true; msg('Payment page ban raha hai...', true);
   try {
     const r = await fetch(K.BACKEND + '/billing/subscribe', { method: 'POST', headers: { authorization: 'Bearer ' + session.access_token, 'content-type': 'application/json' }, body: JSON.stringify({ plan: b.dataset.plan }) });
