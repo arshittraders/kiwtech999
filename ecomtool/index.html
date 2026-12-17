@@ -162,7 +162,7 @@ document.querySelectorAll('.buy').forEach((b) => b.onclick = async () => {
   try {
     const r = await fetch(K.BACKEND + '/billing/subscribe', { method: 'POST', headers: { authorization: 'Bearer ' + session.access_token, 'content-type': 'application/json' }, body: JSON.stringify({ plan: b.dataset.plan }) });
     const j = await r.json();
-    if (!j.ok || !j.url) throw new Error(j.error || 'Payment link nahi bana');
+    if (!j.ok || !j.url) throw new Error((j.error || 'Payment link nahi bana') + (j.detail ? ' (' + j.detail + ')' : ''));
     location.href = j.url;
   } catch (e) { msg(e.message); b.disabled = false; }
 });
