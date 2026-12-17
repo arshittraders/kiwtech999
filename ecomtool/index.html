@@ -89,7 +89,8 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
   window.addEventListener('scroll',function(){var h=document.documentElement,p=(h.scrollTop+innerHeight)/h.scrollHeight;if(p>.5)ev('scroll50',1);if(p>.9)ev('scroll90',1);},{passive:true});
   document.addEventListener('DOMContentLoaded',function(){
     var pl=document.getElementById('plan'); if(pl&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)ev('plans_seen',1,'ViewContent',{content_name:'plans'});});},{threshold:.1}).observe(pl);}
-    document.querySelectorAll('video').forEach(function(v,i){v.addEventListener('play',function(){ev(i?'video_fk':'video_ms',1);});});
+    document.querySelectorAll('video:not(.hclip)').forEach(function(v,i){v.addEventListener('play',function(){ev(i?'video_fk':'video_ms',1);});});var hc=document.querySelector('.hclip');if(hc)hc.addEventListener('playing',function(){ev('hero_clip',1);});
+    setTimeout(function(){ev('stay10s',1);},10000);
     var lo=document.getElementById('logout'),lg=document.getElementById('login');
     if(lg)lg.addEventListener('click',function(){ev('login_click',1,'Lead');});
     if(lo){var chk=function(){if(lo.style.display!=='none')ev('logged_in',1,'CompleteRegistration');};new MutationObserver(chk).observe(lo,{attributes:true,attributeFilter:['style']});chk();}
