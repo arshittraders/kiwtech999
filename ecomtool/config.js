@@ -21,5 +21,5 @@ window.KWT = {
   SUPABASE_URL: 'https://vdnelinhgrjofsqsjhcn.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_RqwmMwrHieVqG_ObMJc8PA_YgbuxVrv',
   EXTENSION_URL: '/downloads/Kiwtech-E-Com-Tool-Extension.zip',          // Chrome Web Store ya zip download ka link
-  SUPPORT_WHATSAPP: '919811506015'
+  SUPPORT_WHATSAPP: '918377065737'
 };

@@ -110,16 +110,17 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
   </div>
 
   <footer>
-    &copy; 2026 Kiwtech (Arshit Traders), Noida &middot; <a href="legal.html#terms">Terms</a> &middot; <a href="legal.html#privacy">Privacy</a> &middot; <a href="legal.html#refund">Refund</a> &middot; <a id="wa" href="#">WhatsApp support</a><br>
+    &copy; 2026 Kiwtech (Arshit Traders), Noida &middot; <a href="legal.html#terms">Terms</a> &middot; <a href="legal.html#privacy">Privacy</a> &middot; <a href="legal.html#refund">Refund</a> &middot; <a id="wa" href="#">WhatsApp support: 8377065737</a><br>
     Ye tool Meesho, Flipkart ya Amazon se affiliated ya endorsed nahi hai; ye unke trademark hain. Kiwtech E-Com Tool ka copy/clone kanooni karyavahi ka karan ban sakta hai.
   </footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+<a id="wafab" href="#" target="_blank" rel="noopener" style="position:fixed;right:18px;bottom:18px;z-index:50;background:#25D366;color:#fff;font:600 15px Poppins,sans-serif;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)">WhatsApp Support</a>
 <script>
 const K = window.KWT, $ = (id) => document.getElementById(id);
-$('ext').href = K.EXTENSION_URL; $('wa').href = 'https://wa.me/' + K.SUPPORT_WHATSAPP;
+$('ext').href = K.EXTENSION_URL; var WA='https://wa.me/' + K.SUPPORT_WHATSAPP + '?text=' + encodeURIComponent('Hello Kiwtech, mujhe help chahiye. Tool: Flipkart Tool / Meesho Tool (jo lagu ho likhein): '); $('wa').href = WA; $('wafab').href = WA;
 const msg = (t, ok) => { $('msg').textContent = t || ''; $('msg').className = ok ? 'ok' : 'err'; };
 const sb = supabase.createClient(K.SUPABASE_URL, K.SUPABASE_ANON_KEY);
 let session = null, ME = null;
