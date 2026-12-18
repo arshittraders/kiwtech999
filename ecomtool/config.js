@@ -20,6 +20,6 @@ window.KWT = {
   BACKEND: 'https://kiwtech-e-com-tool.kiwtech.workers.dev',
   SUPABASE_URL: 'https://vdnelinhgrjofsqsjhcn.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_RqwmMwrHieVqG_ObMJc8PA_YgbuxVrv',
-  EXTENSION_URL: '/downloads/Kiwtech-E-Com-Tool-Extension.zip?v=6.0.3',          // Chrome Web Store ya zip download ka link
+  EXTENSION_URL: '/downloads/Kiwtech-E-Com-Tool-Extension.zip?v=6.0.4',          // Chrome Web Store ya zip download ka link
   SUPPORT_WHATSAPP: '918377065737'
 };
