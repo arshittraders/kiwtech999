@@ -194,8 +194,23 @@ async function render() {
     $('acct').textContent = ME.email + ' - ' + (ME.platforms.length ? 'active: ' + ME.platforms.join(' + ') : 'koi plan active nahi');
   } catch (e) { $('acct').textContent = session.user.email; msg('Status nahi mila: ' + e.message); }
   markButtons();
+  firePurchase();
   try { const want = localStorage.getItem('ec_plan'); if (want) { localStorage.removeItem('ec_plan'); const pb = document.querySelector('#plan ~ * .buy[data-plan="' + want + '"]') || document.querySelectorAll('.buy[data-plan="' + want + '"]')[1]; if (pb && !pb.disabled) { pb.scrollIntoView({ behavior: 'smooth', block: 'center' }); pb.style.outline = '3px solid #b13dff'; msg('Login ho gaya. Ab ye plan button dabao.', true); } } } catch (e) {}
 }
+// Meta Pixel "Purchase": plan active dikhte hi (ek user + plan par sirf ek baar). Trial ₹9 se shuru hota hai.
+function firePurchase() {
+  try {
+    const have = (ME && ME.platforms) || []; if (!have.length || !ME.email) return;
+    const key = 'ec_pur_' + ME.email + '_' + have.slice().sort().join('+');
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, String(Date.now()));
+    const plan = have.length >= 2 ? 'combo' : have[0];
+    if (window.fbq) fbq('track', 'Purchase', { value: 9, currency: 'INR', content_name: plan + '_trial', content_type: 'product' }, { eventID: 'pur_' + ME.email + '_' + plan });
+    if (window.ecEv) ecEv('purchase_' + plan, 1);
+  } catch (e) {}
+}
+// Razorpay page se wapas aane par (tab dobara khula) status phir check karo → Purchase pakdo
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && session && !((ME && ME.platforms) || []).length) render(); });
 function markButtons() {
   const have = (ME && ME.platforms) || [];
   document.querySelectorAll('.buy').forEach((b) => {
