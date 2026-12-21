@@ -195,6 +195,8 @@ async function render() {
   } catch (e) { $('acct').textContent = session.user.email; msg('Status nahi mila: ' + e.message); }
   markButtons();
   firePurchase();
+  try { const auto = localStorage.getItem('ec_auto'), want0 = localStorage.getItem('ec_plan');
+    if (auto && want0 && Date.now() - Number(auto) < 15 * 60e3) { localStorage.removeItem('ec_auto'); localStorage.removeItem('ec_plan'); const ab = document.querySelectorAll('.buy[data-plan="' + want0 + '"]'); const b0 = ab[ab.length - 1]; if (b0 && !b0.disabled) { msg('Login ho gaya — ₹9 trial ka AutoPay page khul raha hai...', true); setTimeout(() => b0.click(), 400); return; } } } catch (e) {}
   try { const want = localStorage.getItem('ec_plan'); if (want) { localStorage.removeItem('ec_plan'); const pb = document.querySelector('#plan ~ * .buy[data-plan="' + want + '"]') || document.querySelectorAll('.buy[data-plan="' + want + '"]')[1]; if (pb && !pb.disabled) { pb.scrollIntoView({ behavior: 'smooth', block: 'center' }); pb.style.outline = '3px solid #b13dff'; msg('Login ho gaya. Ab ye plan button dabao.', true); } } } catch (e) {}
 }
 // Meta Pixel "Purchase": plan active dikhte hi (ek user + plan par sirf ek baar). Trial ₹9 se shuru hota hai.
@@ -232,6 +234,10 @@ document.querySelectorAll('.buy').forEach((b) => b.onclick = async () => {
     location.href = j.url;
   } catch (e) { msg(e.message); b.disabled = false; }
 });
+// Direct link (Shreya / WhatsApp): kiwtech.in/ecomtool/?buy=meesho|flipkart|combo → Google login → seedha ₹9 trial AutoPay page
+try { const q = new URLSearchParams(location.search).get('buy');
+  if (/^(meesho|flipkart|combo)$/.test(q || '')) { localStorage.setItem('ec_plan', q); localStorage.setItem('ec_auto', String(Date.now())); history.replaceState(null, '', location.pathname + location.search.replace(/([?&])buy=[^&]*&?/, '$1').replace(/[?&]$/, ''));
+    sb.auth.getSession().then(({ data }) => { if (!data.session) { msg('Google se login ho raha hai — uske baad seedha ₹9 trial AutoPay page...', true); setTimeout(() => $('login').click(), 700); } }); } } catch (e) {}
 sb.auth.onAuthStateChange(() => render());
 render();
 </script>
