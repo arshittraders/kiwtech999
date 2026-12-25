@@ -28,6 +28,8 @@ module.exports = async (req, res) => {
   if (event !== "payment.captured") return res.json({ ok: true, skipped: event });
 
   const payment = req.body.payload.payment.entity;
+  // 25 Dec: eBook bundle (kiwtech.in/ebook) is delivered by ds-api — never make a tool license for it
+  if ((payment.notes || {}).product === "ebook") return res.json({ ok: true, skipped: "ebook" });
   const { plan, email: notesEmail, name, state } = payment.notes || {};
 
   // ✅ FIX: Email multiple sources se try karo
