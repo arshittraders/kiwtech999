@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
   window.addEventListener('scroll',function(){var h=document.documentElement,p=(h.scrollTop+innerHeight)/h.scrollHeight;if(p>.5)ev('scroll50',1);if(p>.9)ev('scroll90',1);},{passive:true});
   document.addEventListener('DOMContentLoaded',function(){
     var pl=document.getElementById('plan'); if(pl&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)ev('plans_seen',1,'ViewContent',{content_name:'plans'});});},{threshold:.1}).observe(pl);}
-    document.querySelectorAll('video:not(.hclip)').forEach(function(v,i){v.addEventListener('play',function(){ev(i?'video_fk':'video_ms',1);});});var hc=document.querySelector('.hclip');if(hc)hc.addEventListener('playing',function(){ev('hero_clip',1);});
+    document.querySelectorAll('video:not(.hclip)').forEach(function(v,i){v.addEventListener('play',function(){ev(['video_amz','video_ms','video_fk'][i]||'video',1);});});var hc=document.querySelector('.hclip');if(hc)hc.addEventListener('playing',function(){ev('hero_clip',1);});
     setTimeout(function(){ev('stay10s',1);},10000);
     var lo=document.getElementById('logout'),lg=document.getElementById('login');
     if(lg)lg.addEventListener('click',function(){ev('login_click',1,'Lead');});
@@ -135,6 +135,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
 
   <h2 id="videos">Tutorial videos</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:10px 0 30px">
+    <div style="grid-column:1/-1"><video controls preload="none" playsinline poster="videos/thumb-amazon.jpg" style="width:100%;border-radius:14px;border:1px solid #e0defa;background:#fff"><source src="videos/amazon-tutorial.mp4" type="video/mp4"></video><p class="note" style="text-align:left"><b>NEW · Amazon AI Lister:</b> listing score 63 se 100, real amazon.in keywords, ek click mein nayi listing</p></div>
     <div><video controls preload="none" playsinline poster="videos/thumb-meesho.jpg" style="width:100%;border-radius:14px;border:1px solid #e0defa;background:#fff"><source src="videos/meesho-tutorial.mp4" type="video/mp4"></video><p class="note" style="text-align:left">Meesho: AI listing, template aur Shipping Optimizer</p></div>
     <div><video controls preload="none" playsinline poster="videos/thumb-flipkart.jpg" style="width:100%;border-radius:14px;border:1px solid #e0defa;background:#fff"><source src="videos/flipkart-tutorial.mp4" type="video/mp4"></video><p class="note" style="text-align:left">Flipkart: AI Auto Fill, Listing score aur template</p></div>
   </div>
