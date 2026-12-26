@@ -128,10 +128,14 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0 100px}
 <div class="sticky"><a class="btn dl" href="#start">⬇ Free Download</a><a class="btn wa wa2" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 <script>
 (function(){
+ var SID=Math.random().toString(36).slice(2,12), MOB=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'m':'d', UT=(new URLSearchParams(location.search).get('utm_source')||'direct').slice(0,12);
+ function ev(n){try{fetch('https://ceoehwleopykotddcxxk.supabase.co/functions/v1/kit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'ev',ev:n,sid:SID,src:'amz|'+MOB+'|'+UT}),keepalive:true});}catch(_){}}
+ ev('amz_view');
+ document.querySelectorAll('a[href="#start"]').forEach(function(a){a.addEventListener('click',function(){ev('amz_cta');});});
  var WA='https://wa.me/918377065737?text='+encodeURIComponent('Hello Kiwtech, mujhe Amazon AI Lister tool chahiye.');
- document.querySelectorAll('.wa2').forEach(function(a){a.href=WA;a.addEventListener('click',function(){fbq('track','Contact');});});
- var s=document.getElementById('selfwa'); if(s){s.href='https://wa.me/?text='+encodeURIComponent('Kiwtech Amazon AI Lister — computer par kholo: https://kiwtech.in/amazon#start');s.addEventListener('click',function(){fbq('track','Lead',{content_name:'self_whatsapp'});});}
- var d=document.getElementById('dlbtn'); if(d)d.addEventListener('click',function(){fbq('track','Lead',{content_name:'extension_download'});});
+ document.querySelectorAll('.wa2').forEach(function(a){a.href=WA;a.addEventListener('click',function(){ev('amz_wa');fbq('track','Contact');});});
+ var s=document.getElementById('selfwa'); if(s){s.href='https://wa.me/?text='+encodeURIComponent('Kiwtech Amazon AI Lister — computer par kholo: https://kiwtech.in/amazon#start');s.addEventListener('click',function(){ev('amz_selfwa');fbq('track','Lead',{content_name:'self_whatsapp'});});}
+ var d=document.getElementById('dlbtn'); if(d)d.addEventListener('click',function(){ev('amz_dl');fbq('track','Lead',{content_name:'extension_download'});});
  var c=document.getElementById('cpy'); if(c)c.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText('chrome://extensions');c.querySelector('b').textContent='✓ copied';});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
  document.querySelectorAll('.rev').forEach(function(el){io.observe(el);});
