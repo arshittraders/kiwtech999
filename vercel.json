@@ -14,6 +14,13 @@
       }
     },
     {
+      "src": "/winter",
+      "status": 301,
+      "headers": {
+        "Location": "/winter/"
+      }
+    },
+    {
       "src": "/ebook",
       "status": 301,
       "headers": {
