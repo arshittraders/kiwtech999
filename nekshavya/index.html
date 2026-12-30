@@ -1,41 +1,88 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEKSHAVYA — E-commerce Account Management Services</title>
-<meta name="description" content="NEKSHAVYA — Amazon seller account management, cataloging, A+ content and advertising services for Indian sellers.">
+<title>NEKSHAVYA — Amazon Seller Account Management Services, Delhi</title><meta name="description" content="NEKSHAVYA manages Amazon.in seller accounts: listings, A+ content, Sponsored Products ads and account health, with weekly reports. GST-registered, New Delhi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1e1b3a;background:#fbfaff;line-height:1.6}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{padding:22px 0;border-bottom:1px solid #ece9f8;background:#fff}
-.logo{font-weight:800;font-size:22px;letter-spacing:.5px;background:linear-gradient(120deg,#6d28d9,#db2777);-webkit-background-clip:text;color:transparent}
-.hero{padding:56px 0 30px}.hero h1{font-size:34px;line-height:1.2;margin:0 0 12px}.hero p{font-size:17px;color:#4b4768;max-width:640px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:24px 0 40px}
-.card{background:#fff;border:1px solid #ece9f8;border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(80,40,160,.06)}
-.card b{display:block;font-size:16px;margin-bottom:6px}.card span{font-size:14px;color:#5b5778}
-h2{font-size:22px;margin:10px 0 14px}
-.price{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px}.price .card{flex:1;min-width:230px}.amt{font-size:26px;font-weight:800;color:#6d28d9}
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1e1b3a;background:#fbfaff;line-height:1.65}
+a{color:#6d28d9}.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ece9f8}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:.5px;background:linear-gradient(120deg,#6d28d9,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.links a{color:#4b4768;text-decoration:none;font-size:14px;margin-left:16px;font-weight:600}.links a:hover{color:#6d28d9}
+.btn{display:inline-block;background:linear-gradient(120deg,#6d28d9,#db2777);color:#fff!important;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(109,40,217,.25)}
+.btn.ghost{background:#fff;color:#6d28d9!important;border:1.5px solid #d9d2f5;box-shadow:none}
+.hero{padding:60px 0 34px}.hero h1{font-size:38px;line-height:1.18;margin:0 0 14px}.hero p{font-size:17px;color:#4b4768;max-width:680px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.badges span{background:#f3f0ff;color:#5b21b6;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+section{padding:26px 0}h2{font-size:26px;margin:0 0 6px}.sub{color:#6b6789;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #ece9f8;border-radius:18px;padding:22px;box-shadow:0 6px 24px rgba(80,40,160,.06)}
+.card b{display:block;font-size:16px;margin-bottom:6px}.card span,.card li{font-size:14px;color:#5b5778}.card ul{padding-left:18px;margin:8px 0 0}
+.ico{font-size:26px;margin-bottom:8px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.step{background:#fff;border:1px solid #ece9f8;border-radius:16px;padding:18px 18px 18px 64px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:10px;background:linear-gradient(120deg,#6d28d9,#db2777);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step b{display:block}.step span{font-size:14px;color:#5b5778}
+.amt{font-size:32px;font-weight:800;color:#6d28d9;margin:6px 0}.amt small{font-size:14px;color:#6b6789;font-weight:600}
+.pop{border:2px solid #a78bfa;position:relative}.pop:after{content:"Best value";position:absolute;top:-12px;right:18px;background:#db2777;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+details{background:#fff;border:1px solid #ece9f8;border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}details p{color:#5b5778;font-size:15px;margin:10px 0 0}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #ece9f8;border-radius:14px;overflow:hidden;font-size:15px}
-td{padding:12px 16px;border-bottom:1px solid #f1eff9;vertical-align:top}td:first-child{color:#6b6789;width:38%}
-footer{padding:30px 0;color:#7a7696;font-size:13px}
-</style></head><body>
-<header><div class="wrap"><span class="logo">NEKSHAVYA</span></div></header>
+td{padding:12px 16px;border-bottom:1px solid #f1eff9;vertical-align:top}td:first-child{color:#6b6789;width:36%}
+.doc{background:#fff;border:1px solid #ece9f8;border-radius:18px;padding:28px;margin:30px 0}.doc h1{font-size:30px;margin:0 0 4px}.doc h3{margin:22px 0 6px;font-size:17px}.doc p,.doc li{color:#3f3b5c;font-size:15px}
+.note{background:#fff8e6;border:1px solid #f6e2a8;border-radius:14px;padding:14px 18px;font-size:14px;color:#6b5512}
+footer{margin-top:30px;background:#fff;border-top:1px solid #ece9f8;padding:28px 0;font-size:13px;color:#6b6789}
+.fgrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.fgrid a{color:#4b4768;margin-right:14px;text-decoration:none;font-weight:600}
+.wa{position:fixed;right:18px;bottom:18px;background:#22c55e;color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(34,197,94,.35);z-index:10}
+@media(max-width:600px){.hero h1{font-size:28px}.links{display:none}}</style></head><body>
+<header><div class="wrap nav"><a class="logo" href="/nekshavya/">NEKSHAVYA</a><nav class="links"><a href="/nekshavya/#services">Services</a><a href="/nekshavya/#process">How we work</a><a href="/nekshavya/#plans">Plans</a><a href="/nekshavya/#faq">FAQ</a><a href="/nekshavya/contact/">Contact</a></nav><a class="btn" href="https://wa.me/918287601397?text=Hi%20NEKSHAVYA%2C%20I%20want%20Amazon%20account%20management" style="padding:9px 16px">WhatsApp us</a></div></header>
 <main class="wrap">
-<section class="hero"><h1>Amazon seller account management for Indian sellers</h1>
-<p>NEKSHAVYA helps sellers on Amazon.in grow with listing creation and optimisation, A+ content, advertising management and day-to-day account management — done by our team, with regular reports to the seller.</p></section>
-<h2>Services</h2>
+<section class="hero"><h1>Amazon.in seller account management — done for you</h1>
+<p>NEKSHAVYA is a Delhi-based team that manages Amazon seller accounts for small and medium Indian sellers: listings, A+ content, Sponsored Products ads and daily account health — with a clear weekly report, so you always know what was done.</p>
+<div class="cta"><a class="btn" href="https://wa.me/918287601397?text=Hi%20NEKSHAVYA%2C%20I%20want%20Amazon%20account%20management">Get a free account check</a><a class="btn ghost" href="#plans">See plans</a></div>
+<div class="badges"><span>✅ GST-registered business</span><span>🔐 Access only via Amazon user permissions</span><span>📊 Weekly reports</span><span>🇮🇳 Hindi &amp; English support</span></div></section>
+
+<section id="services"><h2>Services</h2><p class="sub">Everything a seller needs to run Amazon.in day to day.</p>
 <div class="grid">
-<div class="card"><b>Account Management</b><span>Daily account health checks, order and inventory monitoring, policy compliance and weekly performance reports.</span></div>
-<div class="card"><b>Cataloging</b><span>New product listings, optimisation of existing listings — titles, bullet points, keywords and product details.</span></div>
-<div class="card"><b>A+ Content</b><span>Design and upload of A+ (Enhanced Brand Content) for brand-registered sellers.</span></div>
-<div class="card"><b>Advertising Optimisation</b><span>Sponsored Products campaign setup, keyword targeting, bid and budget management.</span></div>
-</div>
-<h2>Plans</h2>
-<div class="price">
-<div class="card"><b>Growth — 1 month</b><div class="amt">₹4,999</div><span>GST inclusive · up to 100 listings, listing optimisation, A+ content, ads management</span></div>
-<div class="card"><b>Growth — 3 months</b><div class="amt">₹12,999</div><span>GST inclusive · same scope for 3 months</span></div>
-</div>
-<h2>Business details</h2>
+<div class="card"><div class="ico">🩺</div><b>Account Management</b><span>Daily checks of account health, performance notifications and policy warnings; order and inventory monitoring; seller support cases and appeals on your behalf.</span></div>
+<div class="card"><div class="ico">🗂️</div><b>Cataloging</b><span>New listings (single and bulk upload), fixing listing errors, and optimising titles, bullet points, descriptions, backend keywords and images.</span></div>
+<div class="card"><div class="ico">🎨</div><b>A+ Content</b><span>A+ (Enhanced Brand Content) design and upload for brand-registered sellers, plus brand store guidance.</span></div>
+<div class="card"><div class="ico">📈</div><b>Advertising Optimisation</b><span>Sponsored Products setup, keyword research, negative keywords, bid and budget control, and weekly ACoS review to cut wasted spend.</span></div>
+<div class="card"><div class="ico">🏷️</div><b>Pricing &amp; Promotions</b><span>Competitive price checks, coupons, price discounts and deals planning for sale events.</span></div>
+<div class="card"><div class="ico">📑</div><b>Reporting</b><span>A weekly report: sales, ads spend and ACoS, listings done, account health status, and the plan for next week.</span></div>
+</div></section>
+
+<section id="process"><h2>How we work</h2><p class="sub">A simple, transparent process from day one.</p>
+<div class="steps">
+<div class="step"><b>Free account check</b><span>Send us your store name or an ASIN on WhatsApp. We review your listings, ads and account health and share the main issues — free.</span></div>
+<div class="step"><b>Plan &amp; quote</b><span>We agree the scope (listings, A+, ads budget, goals) and you choose a plan. You receive a GST invoice.</span></div>
+<div class="step"><b>Payment</b><span>Pay by UPI or bank transfer to NEKSHAVYA against the invoice. Work starts within 1 working day of payment.</span></div>
+<div class="step"><b>Secure access</b><span>You add us as a user in Seller Central (Settings → User Permissions) with only the permissions needed. We never ask for your Amazon password or OTP.</span></div>
+<div class="step"><b>Execution</b><span>We fix and build listings, set up A+ and ads, and monitor the account daily. Every change is logged.</span></div>
+<div class="step"><b>Weekly report &amp; review</b><span>Every week you get a report and a short call or WhatsApp update. Before the plan ends we discuss renewal — nothing renews automatically.</span></div>
+</div></section>
+
+<section><h2>What we need from you</h2>
+<div class="grid">
+<div class="card"><ul><li>An active Amazon.in seller account</li><li>User-permission access in Seller Central (we send the exact list)</li><li>Product photos, details and prices</li></ul></div>
+<div class="card"><ul><li>Brand Registry for A+ content</li><li>Your monthly ads budget (paid by you directly to Amazon)</li><li>One contact person on WhatsApp</li></ul></div>
+</div></section>
+
+<section id="plans"><h2>Plans</h2><p class="sub">Simple pricing, GST included. Amazon fees and ad spend are paid by the seller directly to Amazon.</p>
+<div class="grid">
+<div class="card"><b>Growth — 1 month</b><div class="amt">₹4,999 <small>/ month</small></div><ul><li>Up to 100 listings created or optimised</li><li>A+ content (brand-registered sellers)</li><li>Sponsored Products management</li><li>Daily account health monitoring</li><li>Weekly report</li></ul><p style="margin:16px 0 0"><a class="btn" href="https://wa.me/918287601397?text=Hi%20NEKSHAVYA%2C%20I%20want%20Amazon%20account%20management">Start now</a></p></div>
+<div class="card pop"><b>Growth — 3 months</b><div class="amt">₹12,999 <small>/ 3 months</small></div><ul><li>Everything in the 1-month plan</li><li>For 3 months (save ₹1,998)</li><li>Monthly strategy review</li><li>Priority support</li></ul><p style="margin:16px 0 0"><a class="btn" href="https://wa.me/918287601397?text=Hi%20NEKSHAVYA%2C%20I%20want%20Amazon%20account%20management">Start now</a></p></div>
+</div></section>
+
+<section id="faq"><h2>FAQ</h2>
+<details><summary>Do you need my Amazon password?</summary><p>No. You add us as a user from Seller Central → Settings → User Permissions. You choose the permissions and can remove our access at any time.</p></details>
+<details><summary>Do you guarantee sales or rankings?</summary><p>No one can honestly guarantee sales on Amazon. We guarantee the agreed work: listings, A+, ads management and monitoring, done properly and reported weekly.</p></details>
+<details><summary>Do you offer fake reviews or ranking tricks?</summary><p>No. We follow Amazon's policies. We do not provide paid or incentivised reviews, review manipulation or any activity that puts your account at risk.</p></details>
+<details><summary>Is the ads budget included in the plan?</summary><p>No. The plan covers our management work. Your ad spend is paid directly by you to Amazon, at a budget you set.</p></details>
+<details><summary>What happens to my data?</summary><p>We use your account data only to do your work. We never share or sell it. See our <a href="privacy/">Privacy Policy</a>.</p></details>
+<details><summary>Can I cancel?</summary><p>Yes. Plans do not renew automatically. See our <a href="refund/">Refund &amp; Cancellation Policy</a>.</p></details>
+</section>
+
+<section><h2>Business details</h2>
 <table>
 <tr><td>Legal name</td><td>Himanshu (Proprietor)</td></tr>
 <tr><td>Trade name</td><td>NEKSHAVYA</td></tr>
@@ -43,8 +90,12 @@ footer{padding:30px 0;color:#7a7696;font-size:13px}
 <tr><td>GSTIN</td><td>07ACWPH6109F3ZE</td></tr>
 <tr><td>Registered address</td><td>400-4, 4th Floor, 12 Ajit Singh House, Yasuf Sarai Commercial Complex, Near Green Park Metro Station, New Delhi, Delhi 110016</td></tr>
 <tr><td>Email</td><td><a href="mailto:nekshavya@gmail.com">nekshavya@gmail.com</a></td></tr>
-<tr><td>Phone</td><td>+91 82876 01397</td></tr>
-</table>
+<tr><td>Phone / WhatsApp</td><td>+91 82876 01397</td></tr>
+<tr><td>Working hours</td><td>Monday – Saturday, 10:00 AM – 7:00 PM IST</td></tr>
+</table></section>
 </main>
-<footer class="wrap">© 2026 NEKSHAVYA · We never share client data with third parties. Seller account access is used only for the agreed services.</footer>
+<footer><div class="wrap"><div class="fgrid"><div><b style="color:#1e1b3a">NEKSHAVYA</b> (Proprietorship) · GSTIN 07ACWPH6109F3ZE<br>400-4, 4th Floor, 12 Ajit Singh House, Yasuf Sarai Commercial Complex, Near Green Park Metro Station, New Delhi 110016<br>📧 <a href="mailto:nekshavya@gmail.com">nekshavya@gmail.com</a> · 📞 +91 82876 01397</div>
+<div><a href="/nekshavya/terms/">Terms &amp; Conditions</a><a href="/nekshavya/privacy/">Privacy Policy</a><a href="/nekshavya/refund/">Refund &amp; Cancellation</a><a href="/nekshavya/contact/">Contact</a></div></div>
+<p style="margin:18px 0 0">© 2026 NEKSHAVYA. NEKSHAVYA is an independent service provider and is not owned by or affiliated with Amazon. "Amazon" is a trademark of its respective owner, used here only to describe the marketplace we work on. Results on Amazon depend on many factors and are not guaranteed.</p></div></footer>
+<a class="wa" href="https://wa.me/918287601397?text=Hi%20NEKSHAVYA%2C%20I%20want%20Amazon%20account%20management">💬 WhatsApp</a>
 </body></html>
