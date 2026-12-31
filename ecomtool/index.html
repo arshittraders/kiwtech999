@@ -109,6 +109,42 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     <a class="btn sec" href="/amazon/">Amazon NEW</a> <a class="btn sec" href="#videos">Videos</a> <a class="btn sec" href="#plan">Plans</a>
   </nav>
 
+  <!-- 31 Dec: New Year ad landing (?p=meesho|flipkart) — sirf ek bada ₹9 trial button -->
+  <style>
+  .nyh{display:none;text-align:center;padding:26px 18px 30px;margin:10px 0 24px;border-radius:28px;background:linear-gradient(160deg,#fff,#fdf2f8 55%,#f5f3ff);box-shadow:0 20px 50px rgba(124,58,237,.14);border:2px solid #f3e8ff}
+  .nyh .tg{display:inline-block;background:#fff;border-radius:999px;padding:8px 18px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+  .nyh .nm{font-size:22px;font-weight:800;margin-top:14px}
+  .nyh .old{font-size:30px;font-weight:800;color:#94a3b8;text-decoration:line-through;text-decoration-color:#ef4444;margin-top:8px}
+  .nyh .nine{font-size:120px;line-height:1;font-weight:900;background:linear-gradient(120deg,#ff1f7a,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nyh .sub{font-size:22px;font-weight:800;margin-top:4px}
+  .nyh .go{display:block;width:100%;max-width:440px;margin:18px auto 8px;border:0;border-radius:20px;padding:20px;font:inherit;font-size:24px;font-weight:900;color:#fff;background:linear-gradient(120deg,#ff1f7a,#7c3aed);box-shadow:0 16px 36px rgba(236,72,153,.35);cursor:pointer;animation:nyp 1.4s ease-in-out infinite}
+  @keyframes nyp{50%{transform:scale(1.04)}}
+  .nyh ul{list-style:none;margin:14px auto 0;max-width:420px;text-align:left;font-weight:700;line-height:1.9}
+  .nyh .st{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:700;color:#475569}.nyh .st span{background:#fff;border-radius:999px;padding:6px 12px}
+  .nyh .fine{font-size:12.5px;color:#64748b;margin-top:8px}
+  </style>
+  <section class="nyh" id="nyh">
+    <div class="tg">&#127881; New Year Dhamaka</div>
+    <div class="nm" id="nyName">Kiwtech Meesho Tool</div>
+    <div class="old" id="nyOld">&#8377;399</div>
+    <div class="nine">&#8377;9</div>
+    <div class="sub">2 din FULL trial</div>
+    <button class="go buy" id="nyGo" data-plan="meesho" type="button">&#128073; &#8377;9 Trial lo</button>
+    <div class="fine" id="nyFine">Google login &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir &#8377;399/mahina, kabhi bhi band kar sakte ho.</div>
+    <ul id="nyList"></ul>
+    <div class="st"><span>&#9989; Aap hi Submit karte ho</span><span>&#128274; GST registered</span><span>&#128172; WhatsApp help</span></div>
+  </section>
+  <script>
+  (function(){ var p=(new URLSearchParams(location.search).get('p')||'').toLowerCase(); var D={
+    meesho:{n:'Kiwtech Meesho Tool',o:'&#8377;399',f:'&#8377;399',l:['&#129302; Photo se AI title, description, keywords','&#128269; Asli Meesho keywords (buyers jo search karte hain)','&#128666; Shipping Optimizer &mdash; shipping kam','&#128190; Templates &mdash; agli listing 1 click']},
+    flipkart:{n:'Kiwtech Flipkart Tool',o:'&#8377;499',f:'&#8377;499',l:['&#129302; Poora Flipkart form AI se apne aap','&#128202; Listing score &mdash; kami turant dikhe','&#128190; Templates &mdash; agli listing 1 click','&#9889; Ghanton ka kaam minutes mein']}}[p];
+    if(!D) return; var h=document.getElementById('nyh'); h.style.display='block'; var hero=document.querySelector('section.hero'); if(hero) hero.style.display='none';
+    document.getElementById('nyName').innerHTML=D.n; document.getElementById('nyOld').innerHTML=D.o; document.getElementById('nyGo').dataset.plan=p;
+    document.getElementById('nyFine').innerHTML='Google login &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir '+D.f+'/mahina, kabhi bhi band kar sakte ho.';
+    document.getElementById('nyList').innerHTML=D.l.map(function(x){return '<li>'+x+'</li>'}).join('');
+    try{ if(window.ecEv) ecEv('ny_land_'+p,1); }catch(e){} })();
+  </script>
+
   <section class="hero">
     <h1>Meesho + Flipkart listing <span>AI se, ek button mein</span></h1>
     <p style="margin-bottom:10px">Title, description, keywords AI bharta hai. Price, stock aur Submit aap khud karte ho.</p>
