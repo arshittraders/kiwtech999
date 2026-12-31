@@ -20,8 +20,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kiwtech E-Com Tool - Meesho + Flipkart AI listing, Rs 399 se</title>
-<meta name="description" content="Meesho aur Flipkart seller panel ki listing AI se SEO title-description ke saath auto-fill, templates aur Shipping Optimizer. Meesho Rs 399, Flipkart Rs 499, dono Rs 799 per month.">
+<title>Kiwtech E-Com Tool - Meesho + Flipkart AI listing, Rs 9 trial</title>
+<meta name="description" content="Meesho aur Flipkart seller panel ki listing AI se SEO title-description ke saath auto-fill, templates aur Shipping Optimizer. Rs 9 mein 2 din trial, phir AutoPay par Meesho Rs 349, Flipkart Rs 449, dono Rs 749 per month.">
 <link rel="icon" href="assets/favicon-128.png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -94,7 +94,9 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     var lo=document.getElementById('logout'),lg=document.getElementById('login');
     if(lg)lg.addEventListener('click',function(){ev('login_click',1,'Lead');});
     if(lo){var chk=function(){if(lo.style.display!=='none')ev('logged_in',1,'CompleteRegistration');};new MutationObserver(chk).observe(lo,{attributes:true,attributeFilter:['style']});chk();}
-    document.querySelectorAll('.buy').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.plan||'';var price={meesho:399,flipkart:499,combo:799}[p]||0;
+    document.querySelectorAll('.buy').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.plan||'';
+      var ap=document.getElementById('nyAuto'); var pr=(window.KWT_PRICES||{})[p]||{};
+      var price=(!ap||ap.checked?pr.autopay:pr.normal)||0;
       if(lo&&lo.style.display!=='none') ev('pay_'+p,1,'InitiateCheckout',{value:price,currency:'INR',content_name:p}); else ev('buy_nologin_'+p,1);},true);});
     ['wa','wafab'].forEach(function(id){var a=document.getElementById(id);if(a)a.addEventListener('click',function(){ev('whatsapp',1,'Contact');});});
     var ex=document.getElementById('ext');if(ex)ex.addEventListener('click',function(){ev('ext_dl',1);});
@@ -109,6 +111,10 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     <a class="btn sec" href="/amazon/">Amazon NEW</a> <a class="btn sec" href="#videos">Videos</a> <a class="btn sec" href="#plan">Plans</a>
   </nav>
 
+  <!-- 31 Dec: AutoPay = ₹50 off. autopay = mandate wala sasta price, normal = bina mandate.
+       /plans naya shape {autopay,normal} bheje to yahi overwrite ho jata hai; purana shape bhi chalta hai. -->
+  <script>window.KWT_PRICES={meesho:{autopay:349,normal:399},flipkart:{autopay:449,normal:499},combo:{autopay:749,normal:799}};</script>
+
   <!-- 31 Dec: New Year ad landing (?p=meesho|flipkart) — sirf ek bada ₹9 trial button -->
   <style>
   .nyh{display:none;text-align:center;padding:26px 18px 30px;margin:10px 0 24px;border-radius:28px;background:linear-gradient(160deg,#fff,#fdf2f8 55%,#f5f3ff);box-shadow:0 20px 50px rgba(124,58,237,.14);border:2px solid #f3e8ff}
@@ -122,6 +128,11 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
   .nyh ul{list-style:none;margin:14px auto 0;max-width:420px;text-align:left;font-weight:700;line-height:1.9}
   .nyh .st{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:700;color:#475569}.nyh .st span{background:#fff;border-radius:999px;padding:6px 12px}
   .nyh .fine{font-size:12.5px;color:#64748b;margin-top:8px}
+  .nyh .apbox{display:flex;align-items:flex-start;gap:10px;text-align:left;max-width:440px;margin:16px auto 0;background:#fff;border:2px solid #ddd6fe;border-radius:16px;padding:12px 14px;cursor:pointer;box-shadow:0 8px 20px rgba(124,58,237,.08)}
+  .nyh .apbox input{width:22px;height:22px;margin:1px 0 0;accent-color:#7c3aed;flex:none}
+  .nyh .apbox b{display:block;font-size:15px}
+  .nyh .apbox small{display:block;font-size:12.5px;color:#64748b;margin-top:2px;line-height:1.5}
+  .nyh .apsave{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-left:6px}
   </style>
   <section class="nyh" id="nyh">
     <div class="tg">&#127881; New Year Dhamaka</div>
@@ -129,19 +140,36 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     <div class="old" id="nyOld">&#8377;399</div>
     <div class="nine">&#8377;9</div>
     <div class="sub">2 din FULL trial</div>
+    <label class="apbox" for="nyAuto">
+      <input type="checkbox" id="nyAuto" checked>
+      <span><b>AutoPay se &#8377;50 bachao<span class="apsave">RECOMMENDED</span></b>
+      <small id="nyAutoNote">UPI AutoPay on &mdash; har mahine apne aap, sasta. Kabhi bhi band kar sakte ho.</small></span>
+    </label>
     <button class="go buy" id="nyGo" data-plan="meesho" type="button">&#128073; &#8377;9 Trial lo</button>
-    <div class="fine" id="nyFine">Google login &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir &#8377;399/mahina, kabhi bhi band kar sakte ho.</div>
+    <div class="fine" id="nyFine">Google login &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir &#8377;349/mahina, kabhi bhi band kar sakte ho.</div>
     <ul id="nyList"></ul>
     <div class="st"><span>&#9989; Aap hi Submit karte ho</span><span>&#128274; GST registered</span><span>&#128172; WhatsApp help</span></div>
   </section>
   <script>
   (function(){ var p=(new URLSearchParams(location.search).get('p')||'').toLowerCase(); var D={
-    meesho:{n:'Kiwtech Meesho Tool',o:'&#8377;399',f:'&#8377;399',l:['&#129302; Photo se AI title, description, keywords','&#128269; Asli Meesho keywords (buyers jo search karte hain)','&#128666; Shipping Optimizer &mdash; shipping kam','&#128190; Templates &mdash; agli listing 1 click']},
-    flipkart:{n:'Kiwtech Flipkart Tool',o:'&#8377;499',f:'&#8377;499',l:['&#129302; Poora Flipkart form AI se apne aap','&#128202; Listing score &mdash; kami turant dikhe','&#128190; Templates &mdash; agli listing 1 click','&#9889; Ghanton ka kaam minutes mein']}}[p];
+    meesho:{n:'Kiwtech Meesho Tool',l:['&#129302; Photo se AI title, description, keywords','&#128269; Asli Meesho keywords (buyers jo search karte hain)','&#128666; Shipping Optimizer &mdash; shipping kam','&#128190; Templates &mdash; agli listing 1 click']},
+    flipkart:{n:'Kiwtech Flipkart Tool',l:['&#129302; Poora Flipkart form AI se apne aap','&#128202; Listing score &mdash; kami turant dikhe','&#128190; Templates &mdash; agli listing 1 click','&#9889; Ghanton ka kaam minutes mein']}}[p];
     if(!D) return; var h=document.getElementById('nyh'); h.style.display='block'; var hero=document.querySelector('section.hero'); if(hero) hero.style.display='none';
-    document.getElementById('nyName').innerHTML=D.n; document.getElementById('nyOld').innerHTML=D.o; document.getElementById('nyGo').dataset.plan=p;
-    document.getElementById('nyFine').innerHTML='Google login &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir '+D.f+'/mahina, kabhi bhi band kar sakte ho.';
+    document.getElementById('nyName').innerHTML=D.n; document.getElementById('nyGo').dataset.plan=p;
     document.getElementById('nyList').innerHTML=D.l.map(function(x){return '<li>'+x+'</li>'}).join('');
+    // AutoPay tick = ₹50 sasta; untick = bina mandate, har mahine khud renew link
+    var cb=document.getElementById('nyAuto');
+    function paint(){ var pr=(window.KWT_PRICES||{})[p]||{}; var auto=cb.checked;
+      var now=auto?pr.autopay:pr.normal;
+      // Kata hua price = jo mahine ka lagega; uske neeche bada ₹9 (2 din).
+      document.getElementById('nyOld').innerHTML='&#8377;'+now;
+      document.getElementById('nyFine').innerHTML='Google login &rarr; &#8377;9 payment &rarr; tool download. Phir &#8377;'+now+'/mahina'+(auto?' (UPI AutoPay se apne aap)':' (har mahine renew link, koi mandate nahi)')+', kabhi bhi band kar sakte ho.';
+      document.getElementById('nyAutoNote').innerHTML=auto
+        ? 'UPI AutoPay on &mdash; &#8377;'+pr.autopay+'/mahina, har mahine apne aap. Kabhi bhi band kar sakte ho.'
+        : 'AutoPay off &mdash; &#8377;'+pr.normal+'/mahina, har mahine hum renew link bhejenge. Koi mandate nahi.';
+    }
+    cb.addEventListener('change',function(){ paint(); try{ if(window.ecEv) ecEv('ny_autopay_'+(cb.checked?'on':'off'),1); }catch(e){} });
+    window.KWT_PAINT_NY=paint; paint();
     try{ if(window.ecEv) ecEv('ny_land_'+p,1); }catch(e){} })();
   </script>
 
@@ -150,12 +178,12 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     <p style="margin-bottom:10px">Title, description, keywords AI bharta hai. Price, stock aur Submit aap khud karte ho.</p>
     <div style="display:inline-block;margin:0 0 14px;padding:8px 14px;border-radius:999px;background:linear-gradient(90deg,#ff1f7a,#ff6a1a);color:#fff;font-weight:800;font-size:15px">&#127881; Sirf &#8377;9 mein 2 din FULL trial &mdash; phir monthly, kabhi bhi band</div>
     <div class="qp">
-      <button class="qpb buy" data-plan="meesho"><b>Meesho</b><i>&#8377;9 trial<small> · phir &#8377;399/mahina</small></i></button>
-      <button class="qpb buy" data-plan="flipkart"><b>Flipkart</b><i>&#8377;9 trial<small> · phir &#8377;499/mahina</small></i></button>
-      <button class="qpb buy best" data-plan="combo"><b>Dono</b><i>&#8377;9 trial<small> · phir &#8377;799/mahina</small></i></button>
+      <button class="qpb buy" data-plan="meesho"><b>Meesho</b><i>&#8377;9 trial<small> · phir &#8377;349/mahina</small></i></button>
+      <button class="qpb buy" data-plan="flipkart"><b>Flipkart</b><i>&#8377;9 trial<small> · phir &#8377;449/mahina</small></i></button>
+      <button class="qpb buy best" data-plan="combo"><b>Dono</b><i>&#8377;9 trial<small> · phir &#8377;749/mahina</small></i></button>
     </div>
     <button class="btn big" id="herocta" type="button">&#8377;9 Trial shuru karo (Google login)</button>
-    <div class="gst" style="margin-top:6px;color:var(--mut);font-size:13px">GST included &middot; UPI AutoPay / card &middot; Submit hamesha aap dabate ho</div>
+    <div class="gst" style="margin-top:6px;color:var(--mut);font-size:13px">UPI AutoPay par &#8377;50 sasta (GST included) &middot; bina AutoPay &#8377;399 / &#8377;499 / &#8377;799 &middot; Submit hamesha aap dabate ho</div>
     <video class="hclip" src="videos/hero-clip.mp4" poster="videos/hero-clip.jpg" autoplay muted loop playsinline preload="metadata"></video>
   </section>
 
@@ -176,13 +204,13 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     <div><video controls preload="none" playsinline poster="videos/thumb-flipkart.jpg" style="width:100%;border-radius:14px;border:1px solid #e0defa;background:#fff"><source src="videos/flipkart-tutorial.mp4" type="video/mp4"></video><p class="note" style="text-align:left">Flipkart: AI Auto Fill, Listing score aur template</p></div>
   </div>
   <h2 id="plan">Plans</h2>
-  <p class="note"><b>&#127881; Har plan par pehle sirf &#8377;9 mein 2 din FULL trial.</b> Uske baad monthly price (GST included). Payment UPI AutoPay / card mandate se; kabhi bhi band kar sakte ho.</p>
+  <p class="note"><b>&#127881; Har plan par pehle sirf &#8377;9 mein 2 din FULL trial.</b> Uske baad monthly price (GST included). <b>UPI AutoPay lagao to &#8377;50 sasta</b> &mdash; nahi lagana to har mahine renew link, koi mandate nahi. Kabhi bhi band kar sakte ho.</p>
   <div class="plans">
-    <div class="plan"><h3>Meesho</h3><div class="amt">&#8377;<span id="p-meesho">399</span><small> / month</small></div><div class="gst">GST included</div>
+    <div class="plan"><h3>Meesho</h3><div class="amt">&#8377;<span id="p-meesho">349</span><small> / month</small></div><div class="gst">AutoPay par &middot; GST included<br>bina AutoPay &#8377;<span id="n-meesho">399</span></div>
       <ul><li>AI Auto Listing (Meesho)</li><li>Templates</li><li>Shipping Optimizer</li></ul><button class="btn buy" data-plan="meesho">&#8377;9 Trial &mdash; Meesho</button></div>
-    <div class="plan"><h3>Flipkart</h3><div class="amt">&#8377;<span id="p-flipkart">499</span><small> / month</small></div><div class="gst">GST included</div>
+    <div class="plan"><h3>Flipkart</h3><div class="amt">&#8377;<span id="p-flipkart">449</span><small> / month</small></div><div class="gst">AutoPay par &middot; GST included<br>bina AutoPay &#8377;<span id="n-flipkart">499</span></div>
       <ul><li>AI Auto Listing (Flipkart)</li><li>Templates</li><li>Listing score check</li></ul><button class="btn buy" data-plan="flipkart">&#8377;9 Trial &mdash; Flipkart</button></div>
-    <div class="plan best"><span class="tag">SABSE SASTA</span><h3>Meesho + Flipkart</h3><div class="amt">&#8377;<span id="p-combo">799</span><small> / month</small></div><div class="gst">GST included &middot; &#8377;99 bachao</div>
+    <div class="plan best"><span class="tag">SABSE SASTA</span><h3>Meesho + Flipkart</h3><div class="amt">&#8377;<span id="p-combo">749</span><small> / month</small></div><div class="gst">AutoPay par &middot; GST included &middot; &#8377;49 bachao<br>bina AutoPay &#8377;<span id="n-combo">799</span></div>
       <ul><li>Dono platform</li><li>AI Listing + Templates + Shipping Optimizer</li><li>Ek hi login</li></ul><button class="btn buy" data-plan="combo">&#8377;9 Trial &mdash; Dono</button></div>
     <div class="plan best"><span class="tag">NEW</span><h3>Amazon AI Lister</h3><div class="amt">&#8377;999<small> / month</small></div><div class="gst">GST included &middot; pehle 30 min FREE</div>
       <ul><li>AI listing + score 90+ repair</li><li>Real amazon.in keywords + rank check</li><li>Images + 1 Premium A+ FREE</li></ul><a class="btn" href="/amazon/">Amazon tool dekho &rarr;</a></div>
@@ -217,7 +245,18 @@ const msg = (t, ok) => { $('msg').textContent = t || ''; $('msg').className = ok
 const sb = supabase.createClient(K.SUPABASE_URL, K.SUPABASE_ANON_KEY);
 let session = null, ME = null;
 
-fetch(K.BACKEND + '/plans').then((r) => r.json()).then((p) => { if (p.ok) ['meesho', 'flipkart', 'combo'].forEach((k) => { $('p-' + k).textContent = p.prices[k]; }); }).catch(() => {});
+// /plans dono shape handle karta hai: naya {autopay,normal} aur purana sirf number.
+fetch(K.BACKEND + '/plans').then((r) => r.json()).then((p) => {
+  if (!p.ok || !p.prices) return;
+  ['meesho', 'flipkart', 'combo'].forEach((k) => {
+    const v = p.prices[k]; if (v == null) return;
+    const cur = window.KWT_PRICES[k];
+    if (typeof v === 'object') { if (v.autopay != null) cur.autopay = v.autopay; if (v.normal != null) cur.normal = v.normal; }
+    else { cur.normal = v; }            // purana shape = bina AutoPay wala price
+    $('p-' + k).textContent = cur.autopay; const n = $('n-' + k); if (n) n.textContent = cur.normal;
+  });
+  if (window.KWT_PAINT_NY) window.KWT_PAINT_NY();
+}).catch(() => {});
 
 async function render() {
   const { data } = await sb.auth.getSession();
@@ -266,7 +305,9 @@ document.querySelectorAll('.buy').forEach((b) => b.onclick = async () => {
   if (!session) { try { localStorage.setItem('ec_plan', b.dataset.plan); } catch (e) {} msg('Pehle Google se login ho raha hai...', true); $('login').click(); return; }
   b.disabled = true; msg('Payment page ban raha hai...', true);
   try {
-    const r = await fetch(K.BACKEND + '/billing/subscribe', { method: 'POST', headers: { authorization: 'Bearer ' + session.access_token, 'content-type': 'application/json' }, body: JSON.stringify({ plan: b.dataset.plan }) });
+    // AutoPay checkbox sirf ad-landing card par hai; baaki jagah default true.
+    const apb = $('nyAuto'), autopay = apb ? apb.checked : true;
+    const r = await fetch(K.BACKEND + '/billing/subscribe', { method: 'POST', headers: { authorization: 'Bearer ' + session.access_token, 'content-type': 'application/json' }, body: JSON.stringify({ plan: b.dataset.plan, autopay }) });
     const j = await r.json();
     if (!j.ok || !j.url) throw new Error((j.error || 'Payment link nahi bana') + (j.detail ? ' (' + j.detail + ')' : ''));
     location.href = j.url;
