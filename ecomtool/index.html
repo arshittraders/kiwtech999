@@ -313,7 +313,7 @@ function loadRzp() { return window.Razorpay ? Promise.resolve() : new Promise((o
 function gvEv(n) { try { if (window.ecEv) ecEv(n, 1); } catch (e) {} }
 function openCo(plan) {
   $('coPlan').textContent = PLAN_NAME[plan] || plan; $('coAfter').textContent = '₹' + (PLAN_PRICE[plan] || '') + '/mahina';
-  $('coBox').dataset.plan = plan; $('coApP').textContent = '₹' + (PLAN_PRICE[plan] || ''); $('coAp').checked = true; coApTxt(); $('coErr').textContent = ''; $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →';
+  $('coErr').style.color = ''; $('coBox').dataset.plan = plan; $('coApP').textContent = '₹' + (PLAN_PRICE[plan] || ''); $('coAp').checked = true; coApTxt(); $('coErr').textContent = ''; $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →';
   if (ME && ME.email) $('coEmail').value = ME.email; else if (session && session.user) $('coEmail').value = session.user.email || '';
   try { const s = JSON.parse(localStorage.getItem('ec_co') || '{}'); if (!$('coEmail').value && s.e) $('coEmail').value = s.e; if (s.p) $('coPhone').value = s.p; } catch (e) {}
   $('coWrap').style.display = 'flex'; $('coForm').style.display = ''; $('coDone').style.display = 'none';
@@ -337,7 +337,7 @@ async function coCheck() {
   return false;
 }
 function coWait() {
-  $('coGo').textContent = 'Razorpay tab mein payment karo...'; $('coErr').textContent = 'Payment hote hi yahan apne aap confirm ho jayega.';
+  $('coGo').textContent = 'Razorpay tab mein payment karo...'; $('coErr').textContent = 'Payment hote hi yahan apne aap confirm ho jayega.'; $('coErr').style.color = '#16a34a';
   clearInterval(coTimer); coTimer = setInterval(coCheck, 4000);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') coCheck(); });
