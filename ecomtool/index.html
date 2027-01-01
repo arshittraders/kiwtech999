@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     <div class="nine">&#8377;9</div>
     <div class="sub">2 din FULL trial</div>
     <button class="go buy" id="nyGo" data-plan="meesho" type="button">&#128073; &#8377;9 Trial lo</button>
-    <div class="fine" id="nyFine">Google login &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir &#8377;399/mahina, kabhi bhi band kar sakte ho.</div>
+    <div class="fine" id="nyFine">Gmail + mobile &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir &#8377;399/mahina, kabhi bhi band kar sakte ho.</div>
     <ul id="nyList"></ul>
     <div class="st"><span>&#9989; Aap hi Submit karte ho</span><span>&#128274; GST registered</span><span>&#128172; WhatsApp help</span></div>
   </section>
@@ -140,7 +140,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     flipkart:{n:'Kiwtech Flipkart Tool',o:'&#8377;499',f:'&#8377;499',l:['&#129302; Poora Flipkart form AI se apne aap','&#128202; Listing score &mdash; kami turant dikhe','&#128190; Templates &mdash; agli listing 1 click','&#9889; Ghanton ka kaam minutes mein']}}[p];
     if(!D) return; var h=document.getElementById('nyh'); h.style.display='block'; var hero=document.querySelector('section.hero'); if(hero) hero.style.display='none';
     document.getElementById('nyName').innerHTML=D.n; document.getElementById('nyOld').innerHTML=D.o; document.getElementById('nyGo').dataset.plan=p;
-    document.getElementById('nyFine').innerHTML='Google login &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir '+D.f+'/mahina, kabhi bhi band kar sakte ho.';
+    document.getElementById('nyFine').innerHTML='Gmail + mobile &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir '+D.f+'/mahina, kabhi bhi band kar sakte ho.';
     document.getElementById('nyList').innerHTML=D.l.map(function(x){return '<li>'+x+'</li>'}).join('');
     try{ if(window.ecEv) ecEv('ny_land_'+p,1); }catch(e){} })();
   </script>
@@ -154,7 +154,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
       <button class="qpb buy" data-plan="flipkart"><b>Flipkart</b><i>&#8377;9 trial<small> · phir &#8377;499/mahina</small></i></button>
       <button class="qpb buy best" data-plan="combo"><b>Dono</b><i>&#8377;9 trial<small> · phir &#8377;799/mahina</small></i></button>
     </div>
-    <button class="btn big" id="herocta" type="button">&#8377;9 Trial shuru karo (Google login)</button>
+    <button class="btn big" id="herocta" type="button">&#8377;9 Trial shuru karo</button>
     <div class="gst" style="margin-top:6px;color:var(--mut);font-size:13px">GST included &middot; UPI AutoPay / card &middot; Submit hamesha aap dabate ho</div>
     <video class="hclip" src="videos/hero-clip.mp4" poster="videos/hero-clip.jpg" autoplay muted loop playsinline preload="metadata"></video>
   </section>
@@ -195,9 +195,9 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
 
   <h2>Shuru kaise karein</h2>
   <div class="grid steps">
-    <div class="card"><h3>Extension install</h3><p><a id="ext" href="#">Download / Chrome Web Store</a>. Store link na ho to Extensions &rarr; Developer mode &rarr; folder load karo.</p></div>
-    <div class="card"><h3>Google login</h3><p>Extension icon (Meesho: side panel, Flipkart: panel) ya yahin upar "Google se Login". Isi Gmail se plan lo.</p></div>
-    <div class="card"><h3>Plan + mandate</h3><p>Plan chuno, UPI AutoPay / card se mandate set karo. Plan apne aap active ho jata hai.</p></div>
+    <div class="card"><h3>1. &#8377;9 trial lo</h3><p>Plan button dabao, Gmail + mobile daalo, UPI AutoPay / card se &#8377;9 pay karo. Login ki zarurat nahi.</p></div>
+    <div class="card"><h3>2. Extension install</h3><p><a id="ext" href="#">Download / Chrome Web Store</a>. Store link na ho to Extensions &rarr; Developer mode &rarr; folder load karo.</p></div>
+    <div class="card"><h3>3. Usi Gmail se login</h3><p>Extension mein Google login karo &mdash; wahi Gmail jo payment mein diya. Plan apne aap active ho jata hai.</p></div>
     <div class="card"><h3>Listing banao</h3><p>Details aur apne numbers daalo, AI Auto Fill dabao, check karke submit karo.</p></div>
   </div>
 
@@ -207,6 +207,46 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
   </footer>
 </div>
 
+<style>
+#coWrap{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+#coBox{background:#fff;border-radius:22px;max-width:400px;width:100%;padding:22px 20px 18px;box-shadow:0 30px 70px rgba(0,0,0,.25);position:relative;font-family:inherit}
+#coBox h3{margin:0 0 2px;font-size:21px}#coBox .s{color:#64748b;font-size:13.5px;margin-bottom:14px}
+#coBox label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}
+#coBox input{width:100%;box-sizing:border-box;border:2px solid #e9e5ff;border-radius:12px;padding:13px;font:inherit;font-size:16px}
+#coBox input:focus{outline:0;border-color:#a78bfa}
+#coGo{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;padding:15px;font:inherit;font-size:19px;font-weight:900;color:#fff;background:linear-gradient(120deg,#ff1f7a,#7c3aed);cursor:pointer}
+#coGo:disabled{opacity:.7}#coErr{color:#dc2626;font-size:13.5px;font-weight:600;margin-top:8px;min-height:1em}
+#coX{position:absolute;right:12px;top:10px;border:0;background:#f1f5f9;border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
+#coBox .fine{font-size:12px;color:#64748b;margin-top:8px;text-align:center}
+#coDone ol{padding-left:20px;line-height:1.8;font-weight:600;font-size:14.5px}
+#coDl{display:block;text-align:center;text-decoration:none;margin-top:12px;border-radius:14px;padding:14px;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(120deg,#16a34a,#0ea5e9)}
+</style>
+<div id="coWrap"><div id="coBox" data-plan="meesho">
+  <button id="coX" type="button" aria-label="Band karo">&times;</button>
+  <div id="coForm">
+    <h3>&#127881; &#8377;9 mein 2 din trial</h3>
+    <div class="s"><b id="coPlan">Meesho Tool</b> &middot; phir <span id="coAfter">&#8377;399/mahina</span>, kabhi bhi band</div>
+    <label for="coEmail">Gmail ID <small style="font-weight:500;color:#64748b">(isi se tool mein login hoga)</small></label>
+    <input id="coEmail" type="email" inputmode="email" autocomplete="email" placeholder="aapka@gmail.com">
+    <label for="coPhone">Mobile number</label>
+    <input id="coPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="98XXXXXXXX">
+    <button id="coGo" type="button">&#8377;9 Pay karo &rarr;</button>
+    <div id="coErr"></div>
+    <div class="fine">&#128274; Razorpay secure &middot; UPI AutoPay / card &middot; GST included</div>
+  </div>
+  <div id="coDone" style="display:none">
+    <h3>&#9989; Payment ho gayi!</h3>
+    <div class="s">Aapka trial shuru ho gaya. Ab bas ye karo:</div>
+    <ol>
+      <li>Neeche se tool download karo (laptop/computer par)</li>
+      <li>Chrome mein install karo</li>
+      <li>Tool mein <b>Google login</b> karo &mdash; isi Gmail se: <b id="coMail"></b></li>
+      <li>Plan apne aap active ho jayega &#128640;</li>
+    </ol>
+    <a id="coDl" href="#">&#11015;&#65039; Tool download karo</a>
+    <div class="fine">Madad chahiye? Neeche WhatsApp button dabao.</div>
+  </div>
+</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <a id="wafab" href="#" target="_blank" rel="noopener" style="position:fixed;right:18px;bottom:18px;z-index:50;background:#25D366;color:#fff;font:600 15px Poppins,sans-serif;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)">WhatsApp Support</a>
@@ -260,22 +300,59 @@ function markButtons() {
   });
 }
 $('login').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-$('herocta').onclick = () => { if (window.ecEv) ecEv('hero_cta', 1); if (session) { document.getElementById('plan').scrollIntoView({ behavior: 'smooth' }); } else { $('login').click(); } };
+$('herocta').onclick = () => { if (window.ecEv) ecEv('hero_cta', 1); document.getElementById('plan').scrollIntoView({ behavior: 'smooth' }); };
 $('logout').onclick = async () => { await sb.auth.signOut(); render(); };
-document.querySelectorAll('.buy').forEach((b) => b.onclick = async () => {
-  if (!session) { try { localStorage.setItem('ec_plan', b.dataset.plan); } catch (e) {} msg('Pehle Google se login ho raha hai...', true); $('login').click(); return; }
-  b.disabled = true; msg('Payment page ban raha hai...', true);
+// ---- ₹9 checkout: Gmail + mobile → seedha Razorpay (login baad mein extension mein, usi Gmail se) ----
+const PLAN_NAME = { meesho: 'Meesho Tool', flipkart: 'Flipkart Tool', combo: 'Meesho + Flipkart' };
+const PLAN_PRICE = { meesho: 399, flipkart: 499, combo: 799 };
+function loadRzp() { return window.Razorpay ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+function gvEv(n) { try { if (window.ecEv) ecEv(n, 1); } catch (e) {} }
+function openCo(plan) {
+  $('coPlan').textContent = PLAN_NAME[plan] || plan; $('coAfter').textContent = '₹' + (PLAN_PRICE[plan] || '') + '/mahina';
+  $('coBox').dataset.plan = plan; $('coErr').textContent = ''; $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →';
+  if (ME && ME.email) $('coEmail').value = ME.email; else if (session && session.user) $('coEmail').value = session.user.email || '';
+  try { const s = JSON.parse(localStorage.getItem('ec_co') || '{}'); if (!$('coEmail').value && s.e) $('coEmail').value = s.e; if (s.p) $('coPhone').value = s.p; } catch (e) {}
+  $('coWrap').style.display = 'flex'; $('coForm').style.display = ''; $('coDone').style.display = 'none';
+  setTimeout(() => ($('coEmail').value ? $('coPhone') : $('coEmail')).focus(), 50);
+  gvEv('co_open_' + plan); loadRzp().catch(() => {});
+}
+function coClose() { $('coWrap').style.display = 'none'; }
+function coSuccess(plan, email, subId) {
+  try { if (window.fbq) fbq('track', 'Purchase', { value: 9, currency: 'INR', content_name: plan + '_trial', content_type: 'product' }, { eventID: 'pur_' + subId }); localStorage.setItem('ec_pur_' + email + '_' + plan, String(Date.now())); } catch (e) {}
+  gvEv('purchase_' + plan);
+  $('coForm').style.display = 'none'; $('coDone').style.display = '';
+  $('coMail').textContent = email; $('coDl').href = K.EXTENSION_URL;
+}
+async function coPay() {
+  const plan = $('coBox').dataset.plan, email = $('coEmail').value.trim().toLowerCase(), phone = $('coPhone').value.replace(/\D/g, '').slice(-10);
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email)) { $('coErr').textContent = 'Sahi Gmail ID likho (isi se tool mein login hoga).'; return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { $('coErr').textContent = 'Sahi 10 digit mobile number likho.'; return; }
+  try { localStorage.setItem('ec_co', JSON.stringify({ e: email, p: phone })); } catch (e) {}
+  $('coGo').disabled = true; $('coGo').textContent = 'Payment khul raha hai...'; $('coErr').textContent = '';
+  try { if (window.fbq) fbq('track', 'InitiateCheckout', { value: 9, currency: 'INR', content_name: plan + '_trial' }); } catch (e) {}
+  gvEv('co_submit_' + plan);
   try {
-    const r = await fetch(K.BACKEND + '/billing/subscribe', { method: 'POST', headers: { authorization: 'Bearer ' + session.access_token, 'content-type': 'application/json' }, body: JSON.stringify({ plan: b.dataset.plan }) });
+    const r = await fetch(K.BACKEND + '/billing/guest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ plan, email, phone }) });
     const j = await r.json();
-    if (!j.ok || !j.url) throw new Error((j.error || 'Payment link nahi bana') + (j.detail ? ' (' + j.detail + ')' : ''));
-    location.href = j.url;
-  } catch (e) { msg(e.message); b.disabled = false; }
-});
-// Direct link (Shreya / WhatsApp): kiwtech.in/ecomtool/?buy=meesho|flipkart|combo → Google login → seedha ₹9 trial AutoPay page
+    if (!j.ok || !j.id) throw new Error((j.error || 'Payment nahi khula') + (j.detail ? ' (' + j.detail + ')' : ''));
+    try { await loadRzp(); } catch (e) { location.href = j.url; return; }
+    const rz = new Razorpay({
+      key: j.key, subscription_id: j.id, name: 'Kiwtech E-Com Tool',
+      description: (PLAN_NAME[plan] || plan) + (j.trial ? ' · ₹' + j.trial_amount + ' mein ' + j.trial_days + ' din trial' : ''),
+      prefill: { email, contact: '+91' + phone }, notes: { plan, email }, theme: { color: '#7c3aed' },
+      handler: () => coSuccess(plan, email, j.id),
+      modal: { ondismiss: () => { $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →'; gvEv('co_dismiss_' + plan); } }
+    });
+    rz.on('payment.failed', (x) => { $('coErr').textContent = 'Payment fail hua: ' + ((x && x.error && x.error.description) || 'dobara try karo'); $('coGo').disabled = false; $('coGo').textContent = 'Dobara try karo →'; });
+    rz.open();
+  } catch (e) { $('coErr').textContent = e.message; $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →'; }
+}
+document.querySelectorAll('.buy').forEach((b) => b.onclick = () => openCo(b.dataset.plan));
+$('coGo').onclick = coPay; $('coX').onclick = coClose; $('coWrap').onclick = (e) => { if (e.target === $('coWrap')) coClose(); };
+$('coPhone').addEventListener('keydown', (e) => { if (e.key === 'Enter') coPay(); });
+// Direct link (Shreya / WhatsApp): kiwtech.in/ecomtool/?buy=meesho|flipkart|combo → seedha ₹9 form (Gmail + mobile → Razorpay)
 try { const q = new URLSearchParams(location.search).get('buy');
-  if (/^(meesho|flipkart|combo)$/.test(q || '')) { localStorage.setItem('ec_plan', q); localStorage.setItem('ec_auto', String(Date.now())); history.replaceState(null, '', location.pathname + location.search.replace(/([?&])buy=[^&]*&?/, '$1').replace(/[?&]$/, ''));
-    sb.auth.getSession().then(({ data }) => { if (!data.session) { msg('Google se login ho raha hai — uske baad seedha ₹9 trial AutoPay page...', true); setTimeout(() => $('login').click(), 700); } }); } } catch (e) {}
+  if (/^(meesho|flipkart|combo)$/.test(q || '')) setTimeout(() => openCo(q), 300); } catch (e) {}
 sb.auth.onAuthStateChange(() => render());
 render();
 </script>
