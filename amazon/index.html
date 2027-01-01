@@ -137,6 +137,13 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0 100px}
  var s=document.getElementById('selfwa'); if(s){s.href='https://wa.me/?text='+encodeURIComponent('Kiwtech Amazon AI Lister — computer par kholo: https://kiwtech.in/amazon#start');s.addEventListener('click',function(){ev('amz_selfwa');fbq('track','Lead',{content_name:'self_whatsapp'});});}
  var d=document.getElementById('dlbtn'); if(d)d.addEventListener('click',function(){ev('amz_dl');fbq('track','Lead',{content_name:'extension_download'});});
  var c=document.getElementById('cpy'); if(c)c.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText('chrome://extensions');c.querySelector('b').textContent='✓ copied';});
+ // Razorpay payment link se wapas (amz.ts callback_url): paid → Meta Purchase (ek payment par ek baar) + banner
+ try{var Q=new URLSearchParams(location.search),PD=Q.get('paid'),ST=Q.get('razorpay_payment_link_status'),PID=Q.get('razorpay_payment_id')||'';
+  if(PD&&ST==='paid'){var AMT=Number(Q.get('amt'))||999,KY='amz_pur_'+PID;
+   if(!localStorage.getItem(KY)){localStorage.setItem(KY,'1');fbq('track','Purchase',{value:AMT,currency:'INR',content_name:'amazon_'+PD,content_type:'product'},{eventID:'amzpur_'+PID});ev('amz_paid_'+PD);}
+   var bn=document.createElement('div');bn.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#ecfdf5;border:2px solid #22c55e;color:#065f46;border-radius:16px;padding:14px 16px;font:600 15px system-ui;box-shadow:0 10px 30px rgba(0,0,0,.15);text-align:center';
+   bn.innerHTML='✅ Payment ho gayi! Ab Seller Central par Kiwtech panel mein <b>"↻ I have paid"</b> dabao — plan turant active.';document.body.appendChild(bn);
+   history.replaceState(null,'',location.pathname);}}catch(_){}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
  document.querySelectorAll('.rev').forEach(function(el){io.observe(el);});
 })();
