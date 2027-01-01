@@ -328,20 +328,41 @@ function coSuccess(plan, email, subId, amt) {
   $('coForm').style.display = 'none'; $('coDone').style.display = '';
   $('coMail').textContent = email; $('coDl').href = K.EXTENSION_URL;
 }
+let coTimer = null;
+async function coCheck() {
+  let p = null; try { p = JSON.parse(localStorage.getItem('ec_pend') || 'null'); } catch (e) {}
+  if (!p || !p.id || Date.now() - p.t > 6 * 3600e3) { try { localStorage.removeItem('ec_pend'); } catch (e) {} return false; }
+  try { const j = await (await fetch(K.BACKEND + '/billing/guest-status?id=' + encodeURIComponent(p.id))).json();
+    if (j.ok && j.status && j.status !== 'created') { clearInterval(coTimer); try { localStorage.removeItem('ec_pend'); } catch (e) {} $('coWrap').style.display = 'flex'; coSuccess(p.plan, p.email, p.id, p.amt); return true; } } catch (e) {}
+  return false;
+}
+function coWait() {
+  $('coGo').textContent = 'Razorpay tab mein payment karo...'; $('coErr').textContent = 'Payment hote hi yahan apne aap confirm ho jayega.';
+  clearInterval(coTimer); coTimer = setInterval(coCheck, 4000);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') coCheck(); });
+setTimeout(() => { coCheck().then((ok) => { if (!ok) { try { if (localStorage.getItem('ec_pend')) { clearInterval(coTimer); coTimer = setInterval(coCheck, 5000); } } catch (e) {} } }); }, 800);
 async function coPay() {
   const plan = $('coBox').dataset.plan, email = $('coEmail').value.trim().toLowerCase(), phone = $('coPhone').value.replace(/\D/g, '').slice(-10);
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email)) { $('coErr').textContent = 'Sahi Gmail ID likho (isi se tool mein login hoga).'; return; }
   if (!/^[6-9]\d{9}$/.test(phone)) { $('coErr').textContent = 'Sahi 10 digit mobile number likho.'; return; }
   try { localStorage.setItem('ec_co', JSON.stringify({ e: email, p: phone })); } catch (e) {}
+  const ap = $('coAp').checked; let win = null; if (ap) { try { win = window.open('', '_blank'); if (win) win.document.write('<p style="font:18px sans-serif;text-align:center;margin-top:40vh">Razorpay khul raha hai...</p>'); } catch (e) { win = null; } }
   $('coGo').disabled = true; $('coGo').textContent = 'Payment khul raha hai...'; $('coErr').textContent = '';
   try { if (window.fbq) fbq('track', 'InitiateCheckout', { value: 9, currency: 'INR', content_name: plan + '_trial' }); } catch (e) {}
   gvEv('co_submit_' + plan);
   try {
-    const r = await fetch(K.BACKEND + '/billing/guest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ plan, email, phone, autopay: $('coAp').checked }) });
+    const r = await fetch(K.BACKEND + '/billing/guest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ plan, email, phone, autopay: ap }) });
     const j = await r.json();
     if (!j.ok || !(j.id || j.order_id)) throw new Error((j.error || 'Payment nahi khula') + (j.detail ? ' (' + j.detail + ')' : ''));
-    try { await loadRzp(); } catch (e) { if (j.url) { location.href = j.url; return; } throw new Error('Payment page load nahi hua, dobara try karo'); }
-    const once = j.mode === 'order';
+    if (j.mode !== 'order') { // AutoPay: Razorpay ka apna page (UPI AutoPay + card + eMandate), status yahan se check
+      try { localStorage.setItem('ec_pend', JSON.stringify({ id: j.id, plan, email, amt: j.trial_amount || 9, t: Date.now() })); } catch (e) {}
+      if (win) { win.location.href = j.url; coWait(); } else { location.href = j.url; }
+      return;
+    }
+    if (win) try { win.close(); } catch (e) {}
+    try { await loadRzp(); } catch (e) { throw new Error('Payment page load nahi hua, dobara try karo'); }
+    const once = true;
     const rz = new Razorpay({
       key: j.key, ...(once ? { order_id: j.order_id, amount: j.amount, currency: 'INR' } : { subscription_id: j.id }), name: 'Kiwtech E-Com Tool',
       description: (PLAN_NAME[plan] || plan) + (j.trial ? ' · ₹' + j.trial_amount + ' mein ' + j.trial_days + ' din trial' : ''),
@@ -354,7 +375,7 @@ async function coPay() {
     });
     rz.on('payment.failed', (x) => { $('coErr').textContent = 'Payment fail hua: ' + ((x && x.error && x.error.description) || 'dobara try karo'); $('coGo').disabled = false; $('coGo').textContent = 'Dobara try karo →'; });
     rz.open();
-  } catch (e) { $('coErr').textContent = e.message; $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →'; }
+  } catch (e) { if (win) try { win.close(); } catch (x) {} $('coErr').textContent = e.message; $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →'; }
 }
 document.querySelectorAll('.buy').forEach((b) => b.onclick = () => openCo(b.dataset.plan));
 $('coGo').onclick = coPay; $('coAp').onchange = () => { coApTxt(); gvEv('co_autopay_' + ($('coAp').checked ? 'on' : 'off')); }; $('coX').onclick = coClose; $('coWrap').onclick = (e) => { if (e.target === $('coWrap')) coClose(); };
