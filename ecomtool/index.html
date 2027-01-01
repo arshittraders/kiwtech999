@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     <div class="nine">&#8377;9</div>
     <div class="sub">2 din FULL trial</div>
     <button class="go buy" id="nyGo" data-plan="meesho" type="button">&#128073; &#8377;9 Trial lo</button>
-    <div class="fine" id="nyFine">Gmail + mobile &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir &#8377;399/mahina, kabhi bhi band kar sakte ho.</div>
+    <div class="fine" id="nyFine">Gmail + mobile &rarr; &#8377;9 payment &rarr; tool download. AutoPay optional, phir &#8377;399/mahina, kabhi bhi band kar sakte ho.</div>
     <ul id="nyList"></ul>
     <div class="st"><span>&#9989; Aap hi Submit karte ho</span><span>&#128274; GST registered</span><span>&#128172; WhatsApp help</span></div>
   </section>
@@ -140,7 +140,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     flipkart:{n:'Kiwtech Flipkart Tool',o:'&#8377;499',f:'&#8377;499',l:['&#129302; Poora Flipkart form AI se apne aap','&#128202; Listing score &mdash; kami turant dikhe','&#128190; Templates &mdash; agli listing 1 click','&#9889; Ghanton ka kaam minutes mein']}}[p];
     if(!D) return; var h=document.getElementById('nyh'); h.style.display='block'; var hero=document.querySelector('section.hero'); if(hero) hero.style.display='none';
     document.getElementById('nyName').innerHTML=D.n; document.getElementById('nyOld').innerHTML=D.o; document.getElementById('nyGo').dataset.plan=p;
-    document.getElementById('nyFine').innerHTML='Gmail + mobile &rarr; &#8377;9 payment (UPI AutoPay) &rarr; tool download. Phir '+D.f+'/mahina, kabhi bhi band kar sakte ho.';
+    document.getElementById('nyFine').innerHTML='Gmail + mobile &rarr; &#8377;9 payment &rarr; tool download. AutoPay optional, phir '+D.f+'/mahina, kabhi bhi band kar sakte ho.';
     document.getElementById('nyList').innerHTML=D.l.map(function(x){return '<li>'+x+'</li>'}).join('');
     try{ if(window.ecEv) ecEv('ny_land_'+p,1); }catch(e){} })();
   </script>
@@ -230,9 +230,13 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var
     <input id="coEmail" type="email" inputmode="email" autocomplete="email" placeholder="aapka@gmail.com">
     <label for="coPhone">Mobile number</label>
     <input id="coPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="98XXXXXXXX">
+    <label id="coApL" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px;border-radius:12px;background:#f5f3ff;border:1.5px solid #e9e5ff;cursor:pointer;font-weight:600;font-size:13.5px;line-height:1.45">
+      <input id="coAp" type="checkbox" checked style="width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#7c3aed">
+      <span id="coApT">AutoPay ON &mdash; trial ke baad <b id="coApP">&#8377;399</b>/mahina apne aap. Kabhi bhi band kar sakte ho, charge se pehle reminder aayega.</span>
+    </label>
     <button id="coGo" type="button">&#8377;9 Pay karo &rarr;</button>
     <div id="coErr"></div>
-    <div class="fine">&#128274; Razorpay secure &middot; UPI AutoPay / card &middot; GST included</div>
+    <div class="fine">&#128274; Razorpay secure &middot; UPI / card &middot; GST included</div>
   </div>
   <div id="coDone" style="display:none">
     <h3>&#9989; Payment ho gayi!</h3>
@@ -309,16 +313,17 @@ function loadRzp() { return window.Razorpay ? Promise.resolve() : new Promise((o
 function gvEv(n) { try { if (window.ecEv) ecEv(n, 1); } catch (e) {} }
 function openCo(plan) {
   $('coPlan').textContent = PLAN_NAME[plan] || plan; $('coAfter').textContent = '₹' + (PLAN_PRICE[plan] || '') + '/mahina';
-  $('coBox').dataset.plan = plan; $('coErr').textContent = ''; $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →';
+  $('coBox').dataset.plan = plan; $('coApP').textContent = '₹' + (PLAN_PRICE[plan] || ''); $('coAp').checked = true; coApTxt(); $('coErr').textContent = ''; $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →';
   if (ME && ME.email) $('coEmail').value = ME.email; else if (session && session.user) $('coEmail').value = session.user.email || '';
   try { const s = JSON.parse(localStorage.getItem('ec_co') || '{}'); if (!$('coEmail').value && s.e) $('coEmail').value = s.e; if (s.p) $('coPhone').value = s.p; } catch (e) {}
   $('coWrap').style.display = 'flex'; $('coForm').style.display = ''; $('coDone').style.display = 'none';
   setTimeout(() => ($('coEmail').value ? $('coPhone') : $('coEmail')).focus(), 50);
   gvEv('co_open_' + plan); loadRzp().catch(() => {});
 }
+function coApTxt() { const on = $('coAp').checked, pr = '₹' + (PLAN_PRICE[$('coBox').dataset.plan] || ''); $('coApT').innerHTML = on ? 'AutoPay ON &mdash; trial ke baad <b id="coApP">' + pr + '</b>/mahina apne aap. Kabhi bhi band kar sakte ho, charge se pehle reminder aayega.' : 'AutoPay OFF &mdash; sirf ₹9 abhi. 2 din baad tool chalane ke liye khud <b id="coApP">' + pr + '</b> dena hoga.'; }
 function coClose() { $('coWrap').style.display = 'none'; }
-function coSuccess(plan, email, subId) {
-  try { if (window.fbq) fbq('track', 'Purchase', { value: 9, currency: 'INR', content_name: plan + '_trial', content_type: 'product' }, { eventID: 'pur_' + subId }); localStorage.setItem('ec_pur_' + email + '_' + plan, String(Date.now())); } catch (e) {}
+function coSuccess(plan, email, subId, amt) {
+  try { if (window.fbq) fbq('track', 'Purchase', { value: amt || 9, currency: 'INR', content_name: plan + '_trial', content_type: 'product' }, { eventID: 'pur_' + subId }); localStorage.setItem('ec_pur_' + email + '_' + plan, String(Date.now())); } catch (e) {}
   gvEv('purchase_' + plan);
   $('coForm').style.display = 'none'; $('coDone').style.display = '';
   $('coMail').textContent = email; $('coDl').href = K.EXTENSION_URL;
@@ -332,15 +337,19 @@ async function coPay() {
   try { if (window.fbq) fbq('track', 'InitiateCheckout', { value: 9, currency: 'INR', content_name: plan + '_trial' }); } catch (e) {}
   gvEv('co_submit_' + plan);
   try {
-    const r = await fetch(K.BACKEND + '/billing/guest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ plan, email, phone }) });
+    const r = await fetch(K.BACKEND + '/billing/guest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ plan, email, phone, autopay: $('coAp').checked }) });
     const j = await r.json();
-    if (!j.ok || !j.id) throw new Error((j.error || 'Payment nahi khula') + (j.detail ? ' (' + j.detail + ')' : ''));
-    try { await loadRzp(); } catch (e) { location.href = j.url; return; }
+    if (!j.ok || !(j.id || j.order_id)) throw new Error((j.error || 'Payment nahi khula') + (j.detail ? ' (' + j.detail + ')' : ''));
+    try { await loadRzp(); } catch (e) { if (j.url) { location.href = j.url; return; } throw new Error('Payment page load nahi hua, dobara try karo'); }
+    const once = j.mode === 'order';
     const rz = new Razorpay({
-      key: j.key, subscription_id: j.id, name: 'Kiwtech E-Com Tool',
+      key: j.key, ...(once ? { order_id: j.order_id, amount: j.amount, currency: 'INR' } : { subscription_id: j.id }), name: 'Kiwtech E-Com Tool',
       description: (PLAN_NAME[plan] || plan) + (j.trial ? ' · ₹' + j.trial_amount + ' mein ' + j.trial_days + ' din trial' : ''),
       prefill: { email, contact: '+91' + phone }, notes: { plan, email }, theme: { color: '#7c3aed' },
-      handler: () => coSuccess(plan, email, j.id),
+      handler: async (res) => {
+        if (once) { try { await fetch(K.BACKEND + '/billing/guest-verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ order_id: res.razorpay_order_id, payment_id: res.razorpay_payment_id, signature: res.razorpay_signature }) }); } catch (e) {} }
+        coSuccess(plan, email, once ? j.order_id : j.id, j.trial_amount || 9);
+      },
       modal: { ondismiss: () => { $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →'; gvEv('co_dismiss_' + plan); } }
     });
     rz.on('payment.failed', (x) => { $('coErr').textContent = 'Payment fail hua: ' + ((x && x.error && x.error.description) || 'dobara try karo'); $('coGo').disabled = false; $('coGo').textContent = 'Dobara try karo →'; });
@@ -348,7 +357,7 @@ async function coPay() {
   } catch (e) { $('coErr').textContent = e.message; $('coGo').disabled = false; $('coGo').textContent = '₹9 Pay karo →'; }
 }
 document.querySelectorAll('.buy').forEach((b) => b.onclick = () => openCo(b.dataset.plan));
-$('coGo').onclick = coPay; $('coX').onclick = coClose; $('coWrap').onclick = (e) => { if (e.target === $('coWrap')) coClose(); };
+$('coGo').onclick = coPay; $('coAp').onchange = () => { coApTxt(); gvEv('co_autopay_' + ($('coAp').checked ? 'on' : 'off')); }; $('coX').onclick = coClose; $('coWrap').onclick = (e) => { if (e.target === $('coWrap')) coClose(); };
 $('coPhone').addEventListener('keydown', (e) => { if (e.key === 'Enter') coPay(); });
 // Direct link (Shreya / WhatsApp): kiwtech.in/ecomtool/?buy=meesho|flipkart|combo → seedha ₹9 form (Gmail + mobile → Razorpay)
 try { const q = new URLSearchParams(location.search).get('buy');
